@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -8,19 +7,19 @@
   <style>
     :root {
       color-scheme: light;
-      --bg: #f5f8ff;
+      --bg: #f4f8ff;
       --panel: #ffffff;
       --panel-2: #eaf1fb;
       --line: #d8e0ec;
       --text: #232433;
       --muted: #686c78;
       --soft: #ffffff;
-      --accent: #e94f64;
-      --accent-dark: #bd3349;
-      --danger: #e63946;
-      --warn: #f6c453;
-      --blue: #247ba0;
-      --teal: #2a9d8f;
+      --accent: #dc5a70;
+      --accent-dark: #a33d50;
+      --danger: #d94b5e;
+      --warn: #f0bd4e;
+      --blue: #2f85a8;
+      --teal: #31a493;
       --ink: #ffffff;
       --radius: 8px;
       --shadow: 0 18px 60px rgba(38, 43, 58, .16);
@@ -37,9 +36,9 @@
       min-height: 100%;
       margin: 0;
       background:
-        linear-gradient(130deg, rgba(233, 79, 100, .12), transparent 30rem),
-        radial-gradient(circle at 86% 8%, rgba(36, 123, 160, .18), transparent 18rem),
-        radial-gradient(circle at 8% 82%, rgba(246, 196, 83, .22), transparent 20rem),
+        linear-gradient(130deg, rgba(220, 90, 112, .11), transparent 30rem),
+        radial-gradient(circle at 86% 8%, rgba(47, 133, 168, .15), transparent 18rem),
+        radial-gradient(circle at 8% 82%, rgba(240, 189, 78, .18), transparent 20rem),
         var(--bg);
       color: var(--text);
     }
@@ -55,10 +54,10 @@
       position: fixed;
       inset: 0;
       z-index: -1;
-      opacity: .18;
+      opacity: .13;
       background-image:
         linear-gradient(45deg, var(--line) 1px, transparent 1px),
-        linear-gradient(-45deg, rgba(36, 123, 160, .32) 1px, transparent 1px);
+        linear-gradient(-45deg, rgba(47, 133, 168, .24) 1px, transparent 1px);
       background-size: 34px 34px;
       animation: patternDrift 18s linear infinite;
     }
@@ -251,15 +250,6 @@
       }
     }
 
-    @keyframes sweep {
-      from {
-        transform: translateX(-120%) skewX(-18deg);
-      }
-      to {
-        transform: translateX(220%) skewX(-18deg);
-      }
-    }
-
     .hero {
       min-height: 190px;
       display: grid;
@@ -267,9 +257,9 @@
       border-radius: var(--radius);
       overflow: hidden;
       background:
-        linear-gradient(180deg, rgba(18, 24, 38, .12), rgba(18, 24, 38, .9)),
-        linear-gradient(115deg, rgba(233, 79, 100, .42), transparent 48%),
-        #247ba0;
+        linear-gradient(180deg, rgba(18, 24, 38, .08), rgba(18, 24, 38, .82)),
+        linear-gradient(115deg, rgba(220, 90, 112, .34), transparent 48%),
+        #2f85a8;
       border: 1px solid var(--line);
       margin-bottom: 16px;
       position: relative;
@@ -280,7 +270,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, rgba(18, 24, 38, .82), rgba(18, 24, 38, .36) 54%, rgba(18, 24, 38, .1));
+      background: linear-gradient(90deg, rgba(18, 24, 38, .74), rgba(18, 24, 38, .34) 54%, rgba(18, 24, 38, .1));
       pointer-events: none;
     }
 
@@ -289,7 +279,7 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      opacity: .95;
+      opacity: .9;
     }
 
     .hero-card {
@@ -514,31 +504,20 @@
       transition: transform .16s ease, box-shadow .16s ease, filter .16s ease;
     }
 
-    .primary::after,
-    .danger::after,
-    .warn::after {
-      content: "";
-      position: absolute;
-      inset: -20% auto -20% 0;
-      width: 34%;
-      background: rgba(255, 255, 255, .32);
-      animation: sweep 2.4s ease-in-out infinite;
-    }
-
     .primary {
       background: var(--accent);
-      box-shadow: 0 12px 26px rgba(233, 79, 100, .22);
+      box-shadow: 0 8px 18px rgba(199, 91, 104, .18);
     }
 
     .danger {
       background: var(--danger);
-      box-shadow: 0 12px 26px rgba(230, 57, 70, .2);
+      box-shadow: 0 8px 18px rgba(201, 79, 94, .16);
     }
 
     .warn {
       background: var(--warn);
       color: var(--text);
-      box-shadow: 0 12px 26px rgba(246, 196, 83, .24);
+      box-shadow: 0 8px 18px rgba(224, 183, 91, .18);
     }
 
     .primary:active,
@@ -1071,7 +1050,7 @@
         <div class="logo" aria-hidden="true">
           <svg viewBox="0 0 48 48" width="30" height="30" role="img">
             <path d="M9 32c0-9 6-18 15-18s15 9 15 18v5H9z" fill="#ffffff"/>
-            <path d="M15 34h18v3H15zM18 26h4v4h-4zM26 26h4v4h-4zM21 15l3-7 3 7" fill="#e84d5b"/>
+            <path d="M15 34h18v3H15zM18 26h4v4h-4zM26 26h4v4h-4zM21 15l3-7 3 7" fill="#dc5a70"/>
           </svg>
         </div>
         <div>
@@ -1087,18 +1066,18 @@
         <svg viewBox="0 0 900 360" preserveAspectRatio="none" aria-hidden="true">
           <defs>
             <linearGradient id="felt" x1="0" x2="1">
-              <stop offset="0" stop-color="#118ab2"/>
+              <stop offset="0" stop-color="#2f85a8"/>
               <stop offset="1" stop-color="#edf6f9"/>
             </linearGradient>
           </defs>
           <rect width="900" height="360" fill="url(#felt)"/>
-          <g opacity=".92">
-            <circle class="hero-coin coin-a" cx="690" cy="88" r="42" fill="#e84d5b"/>
-            <circle class="hero-coin coin-b" cx="742" cy="112" r="42" fill="#ffd166"/>
-            <circle class="hero-coin coin-c" cx="796" cy="88" r="42" fill="#247ba0"/>
+          <g opacity=".82">
+            <circle class="hero-coin coin-a" cx="690" cy="88" r="42" fill="#dc5a70"/>
+            <circle class="hero-coin coin-b" cx="742" cy="112" r="42" fill="#f0bd4e"/>
+            <circle class="hero-coin coin-c" cx="796" cy="88" r="42" fill="#2f85a8"/>
             <rect class="hero-card card-a" x="90" y="86" width="128" height="178" rx="10" fill="#ffffff" transform="rotate(-10 154 175)"/>
-            <rect class="hero-card card-b" x="134" y="82" width="128" height="178" rx="10" fill="#e84d5b" transform="rotate(8 198 171)"/>
-            <rect class="hero-dice" x="405" y="126" width="92" height="92" rx="10" fill="#ffd166"/>
+            <rect class="hero-card card-b" x="134" y="82" width="128" height="178" rx="10" fill="#dc5a70" transform="rotate(8 198 171)"/>
+            <rect class="hero-dice" x="405" y="126" width="92" height="92" rx="10" fill="#f0bd4e"/>
             <circle cx="429" cy="150" r="7" fill="#232433"/>
             <circle cx="473" cy="194" r="7" fill="#232433"/>
             <path class="hero-piece" d="M451 83l18 41h-36z" fill="#ffffff"/>
@@ -1115,18 +1094,18 @@
         <div class="mini-scene">
           <svg viewBox="0 0 220 110">
             <rect width="220" height="110" fill="#fff"/>
-            <circle cx="37" cy="74" r="28" fill="#f6c453"/>
-            <path class="bob" d="M88 78h70l7-43-23 19-19-31-19 31-23-19 7 43z" fill="#247ba0"/>
+            <circle cx="37" cy="74" r="28" fill="#f0bd4e"/>
+            <path class="bob" d="M88 78h70l7-43-23 19-19-31-19 31-23-19 7 43z" fill="#2f85a8"/>
             <path d="M95 88h56" stroke="#232433" stroke-width="6" stroke-linecap="round"/>
-            <circle class="spin" cx="183" cy="36" r="18" fill="#e94f64"/>
+            <circle class="spin" cx="183" cy="36" r="18" fill="#dc5a70"/>
           </svg>
         </div>
         <div class="mini-scene">
           <svg viewBox="0 0 220 110">
             <rect width="220" height="110" fill="#fff"/>
-            <rect class="bob" x="31" y="23" width="58" height="78" rx="8" fill="#e94f64" transform="rotate(-8 60 62)"/>
-            <rect class="bob" x="83" y="19" width="58" height="78" rx="8" fill="#f6c453" transform="rotate(7 112 58)"/>
-            <rect class="bob" x="135" y="26" width="58" height="72" rx="8" fill="#247ba0" transform="rotate(-3 164 62)"/>
+            <rect class="bob" x="31" y="23" width="58" height="78" rx="8" fill="#dc5a70" transform="rotate(-8 60 62)"/>
+            <rect class="bob" x="83" y="19" width="58" height="78" rx="8" fill="#f0bd4e" transform="rotate(7 112 58)"/>
+            <rect class="bob" x="135" y="26" width="58" height="72" rx="8" fill="#2f85a8" transform="rotate(-3 164 62)"/>
             <circle cx="60" cy="58" r="8" fill="#fff"/>
             <path d="M103 52h18M112 43v18" stroke="#232433" stroke-width="5" stroke-linecap="round"/>
             <path d="M153 52h22M153 66h22" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
@@ -1135,10 +1114,10 @@
         <div class="mini-scene">
           <svg viewBox="0 0 220 110">
             <rect width="220" height="110" fill="#fff"/>
-            <circle class="bob" cx="92" cy="61" r="36" fill="#e63946"/>
+            <circle class="bob" cx="92" cy="61" r="36" fill="#d94b5e"/>
             <path d="M119 32l22-22M137 10l20-6M139 24l19 5" stroke="#232433" stroke-width="6" stroke-linecap="round"/>
             <path d="M70 54c8-12 18-18 34-16" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
-            <circle class="spin" cx="164" cy="73" r="19" fill="#f6c453"/>
+            <circle class="spin" cx="164" cy="73" r="19" fill="#f0bd4e"/>
           </svg>
         </div>
       </div>
@@ -1221,6 +1200,38 @@
         max: 99,
         summary: 'One writer. Three claims. Everyone votes.',
         art: 'notes'
+      },
+      {
+        id: 'secret-number',
+        title: 'Secret Number',
+        min: 2,
+        max: 99,
+        summary: 'One player sets a number. Closest guess wins.',
+        art: 'number'
+      },
+      {
+        id: 'never-ever',
+        title: 'Never Have I Ever',
+        min: 3,
+        max: 99,
+        summary: 'Draw a prompt and mark who has done it.',
+        art: 'spark'
+      },
+      {
+        id: 'letter-link',
+        title: 'Letter Link',
+        min: 2,
+        max: 99,
+        summary: 'Find a word that starts and ends with the given letters.',
+        art: 'letters'
+      },
+      {
+        id: 'up-down-duel',
+        title: 'Up Down Duel',
+        min: 2,
+        max: 99,
+        summary: 'Choose two players. Hide numbers and guess with up or down hints.',
+        art: 'arrows'
       }
     ];
 
@@ -1233,7 +1244,15 @@
       hiddenSoloWin: 2000,
       bombSurvive: 300,
       truthGuess: 400,
-      truthWriterFools: 800
+      truthWriterFools: 800,
+      secretClosest: 900,
+      secretExact: 1300,
+      secretSetterBonus: 300,
+      neverSurvivor: 350,
+      neverShared: 150,
+      letterLinkWinner: 700,
+      duelSolve: 800,
+      duelFirstSolve: 400
     };
 
     const imposterLocations = [
@@ -1299,6 +1318,69 @@
       { place: 'Airport Runway', hint: 'Distance feels controlled' }
     ];
 
+    imposterLocations.push(
+      { place: 'Art Gallery', hint: 'Walls watch quietly' },
+      { place: 'Bowling Alley', hint: 'Noise follows throws' },
+      { place: 'Laundry Room', hint: 'Clothes keep turning' },
+      { place: 'Toy Store', hint: 'Colorful choices everywhere' },
+      { place: 'Bus Depot', hint: 'Engines rest nearby' },
+      { place: 'Clock Tower', hint: 'Time feels public' },
+      { place: 'Flower Market', hint: 'Fragrance fills air' },
+      { place: 'Fish Market', hint: 'Freshness matters here' },
+      { place: 'Bridge', hint: 'Movement passes below' },
+      { place: 'Planetarium', hint: 'Dark ceilings glow' },
+      { place: 'Observatory', hint: 'Eyes chase distance' },
+      { place: 'Castle', hint: 'Stone remembers stories' },
+      { place: 'Palace', hint: 'Luxury echoes loudly' },
+      { place: 'Fort', hint: 'Walls expect danger' },
+      { place: 'Book Fair', hint: 'Bags get heavier' },
+      { place: 'College Canteen', hint: 'Groups claim tables' },
+      { place: 'Exam Hall', hint: 'Silence feels sharp' },
+      { place: 'Computer Lab', hint: 'Screens outnumber people' },
+      { place: 'Bus Terminal', hint: 'Routes decide lives' },
+      { place: 'Port', hint: 'Cargo waits patiently' },
+      { place: 'Lighthouse', hint: 'Warnings guide distance' },
+      { place: 'Ship Deck', hint: 'Ground keeps moving' },
+      { place: 'Cruise Dining Hall', hint: 'Views interrupt meals' },
+      { place: 'Forest Trail', hint: 'Paths invite caution' },
+      { place: 'Water Park', hint: 'Screams sound joyful' },
+      { place: 'Arcade Center', hint: 'Lights reward speed' },
+      { place: 'Karaoke Room', hint: 'Confidence beats skill' },
+      { place: 'Music Festival', hint: 'Crowds move together' },
+      { place: 'Art Classroom', hint: 'Hands leave color' },
+      { place: 'Dance Studio', hint: 'Mirrors correct movement' },
+      { place: 'Yoga Hall', hint: 'Breathing gets noticed' },
+      { place: 'Meditation Camp', hint: 'Stillness feels planned' },
+      { place: 'Metro Platform', hint: 'Stops arrive fast' },
+      { place: 'Ticket Counter', hint: 'Queues demand patience' },
+      { place: 'Petrol Pump', hint: 'Numbers rise quickly' },
+      { place: 'Car Wash', hint: 'Shine follows water' },
+      { place: 'Furniture Shop', hint: 'Rooms are imagined' },
+      { place: 'Wedding Hall', hint: 'Decor hides cables' },
+      { place: 'Banquet Kitchen', hint: 'Heat means hurry' },
+      { place: 'Cake Shop', hint: 'Choices look sweet' },
+      { place: 'Street Parade', hint: 'Rhythm guides crowds' },
+      { place: 'Police Checkpost', hint: 'Questions stop speed' },
+      { place: 'Army Camp', hint: 'Routine feels strict' },
+      { place: 'Passport Office', hint: 'Paper decides movement' },
+      { place: 'Embassy', hint: 'Rules sound foreign' },
+      { place: 'Court Corridor', hint: 'Waiting carries tension' },
+      { place: 'Hostel Mess', hint: 'Meals unite complaints' },
+      { place: 'Roof Terrace', hint: 'Air feels wider' },
+      { place: 'Apartment Lobby', hint: 'Footsteps announce arrivals' },
+      { place: 'School Playground', hint: 'Dust follows energy' },
+      { place: 'Bus Workshop', hint: 'Broken things wait' },
+      { place: 'Printing Press', hint: 'Ink leaves evidence' },
+      { place: 'Wedding Photoshoot', hint: 'Poses become work' },
+      { place: 'Skating Rink', hint: 'Balance decides dignity' },
+      { place: 'Chess Club', hint: 'Silence looks competitive' },
+      { place: 'Cricket Net Practice', hint: 'Mistakes repeat fast' },
+      { place: 'Temple Queue', hint: 'Faith meets waiting' },
+      { place: 'Delivery Warehouse', hint: 'Boxes know destinations' },
+      { place: 'Shoe Store', hint: 'Mirrors check confidence' },
+      { place: 'Airport Baggage Belt', hint: 'Everyone stares moving' }
+    );
+
     const chameleonWordBank = {
       Animals: ['Tiger', 'Lion', 'Elephant', 'Giraffe', 'Zebra', 'Monkey', 'Gorilla', 'Panda', 'Koala', 'Kangaroo', 'Camel', 'Horse', 'Donkey', 'Cow', 'Buffalo', 'Goat', 'Sheep', 'Pig', 'Rabbit', 'Deer', 'Fox', 'Wolf', 'Bear', 'Leopard', 'Cheetah', 'Rhino', 'Hippo', 'Crocodile', 'Alligator', 'Snake', 'Lizard', 'Turtle', 'Frog', 'Dolphin', 'Whale', 'Shark', 'Octopus', 'Penguin', 'Eagle', 'Parrot', 'Peacock', 'Owl', 'Sparrow', 'Crow', 'Duck', 'Hen', 'Rooster', 'Ant', 'Bee', 'Butterfly', 'Spider'],
       Foods: ['Pizza', 'Burger', 'Sandwich', 'Pasta', 'Noodles', 'Biryani', 'Pulao', 'Dosa', 'Idli', 'Vada', 'Samosa', 'Pakora', 'Paratha', 'Chapati', 'Paneer', 'Dal', 'Rajma', 'Chole', 'Pav Bhaji', 'Pani Puri', 'Momos', 'Kebab', 'Taco', 'Sushi', 'Fries', 'Soup', 'Salad', 'Cake', 'Brownie', 'Donut', 'Ice Cream', 'Chocolate', 'Popcorn', 'Jalebi', 'Gulab Jamun', 'Rasgulla', 'Ladoo', 'Kheer', 'Halwa', 'Waffle'],
@@ -1347,6 +1429,34 @@
       Landmarks: ['Taj Mahal', 'India Gate', 'Red Fort', 'Qutub Minar', 'Gateway of India', 'Charminar', 'Statue of Liberty', 'Eiffel Tower', 'Big Ben', 'Burj Khalifa', 'Great Wall', 'Pyramids', 'Colosseum', 'Machu Picchu', 'Sydney Opera House', 'Mount Rushmore', 'Petra', 'Stonehenge'],
       Fantasy: ['Wizard', 'Witch', 'Potion', 'Spell', 'Castle', 'Knight', 'Sword', 'Shield', 'Crown', 'Treasure Chest', 'Magic Wand', 'Crystal Ball', 'Goblet', 'Pirate', 'Ninja', 'Samurai', 'Fairy', 'Genie', 'Troll', 'Giant'],
       Sounds: ['Whistle', 'Clap', 'Scream', 'Whisper', 'Laugh', 'Cry', 'Snore', 'Sneeze', 'Cough', 'Bell', 'Horn', 'Alarm', 'Thunder', 'Drumbeat', 'Echo', 'Buzz', 'Splash', 'Crackle', 'Pop', 'Tick Tock']
+    });
+
+    Object.assign(chameleonWordBank, {
+      Birds: ['Falcon', 'Swan', 'Flamingo', 'Kingfisher', 'Woodpecker', 'Pigeon', 'Seagull', 'Pelican', 'Vulture', 'Canary', 'Finch', 'Parakeet', 'Macaw', 'Robin', 'Kite', 'Crane', 'Heron', 'Stork', 'Turkey', 'Goose', 'Ostrich', 'Emu', 'Quail', 'Cuckoo', 'Hornbill'],
+      Reptiles: ['Cobra', 'Python', 'Viper', 'Iguana', 'Chameleon', 'Gecko', 'Komodo Dragon', 'Tortoise', 'Monitor Lizard', 'Rattlesnake', 'Caiman', 'Anaconda', 'Boa', 'Skink', 'Terrapin', 'Sea Snake', 'Gharial', 'King Cobra', 'Leaf Lizard', 'Mud Turtle'],
+      Insects: ['Mosquito', 'Dragonfly', 'Grasshopper', 'Beetle', 'Ladybug', 'Wasp', 'Termite', 'Moth', 'Firefly', 'Caterpillar', 'Centipede', 'Millipede', 'Locust', 'Praying Mantis', 'Bumblebee', 'Silkworm', 'Cockroach', 'Housefly', 'Cricket Insect', 'Scorpion'],
+      Breakfast: ['Omelette', 'Poha', 'Upma', 'Cornflakes', 'Toast', 'Pancake', 'Waffles', 'Porridge', 'Croissant', 'Bagel', 'Muffin', 'Paratha Roll', 'Boiled Egg', 'Sandwich Toast', 'Smoothie Bowl', 'French Toast', 'Idiyappam', 'Puttu', 'Uttapam', 'Cereal'],
+      StreetFood: ['Vada Pav', 'Dabeli', 'Aloo Tikki', 'Chowmein', 'Egg Roll', 'Kathi Roll', 'Pav Bhaji', 'Corn Cup', 'Chaat', 'Tandoori Momos', 'Kulcha', 'Bhutta', 'Falafel Wrap', 'Shawarma', 'Noodle Box', 'Pita Pocket', 'Fried Momos', 'Misal Pav', 'Bun Maska', 'Keema Pav'],
+      Spices: ['Cumin', 'Coriander', 'Turmeric', 'Chilli Flakes', 'Black Pepper', 'Cardamom', 'Clove', 'Cinnamon', 'Mustard Seeds', 'Fennel', 'Star Anise', 'Bay Leaf', 'Nutmeg', 'Mace', 'Kasuri Methi', 'Saffron', 'Ajwain', 'Hing', 'Paprika', 'Oregano'],
+      Bakery: ['Bread Loaf', 'Bun', 'Garlic Bread', 'Baguette', 'Pretzel', 'Muffin', 'Cookie', 'Brownie', 'Swiss Roll', 'Plum Cake', 'Fruit Cake', 'Cinnamon Roll', 'Puff Pastry', 'Breadstick', 'Tart', 'Pie Crust', 'Biscotti', 'Rusk', 'Danish', 'Brioche'],
+      Office: ['Stapler', 'Paperclip', 'Marker', 'Whiteboard', 'Meeting Room', 'Cubicle', 'Elevator Pass', 'Coffee Machine', 'Sticky Notes', 'Document File', 'Reception Desk', 'Office Chair', 'Water Cooler', 'Conference Call', 'Printer Tray', 'Desk Lamp', 'Name Badge', 'Mug', 'Scanner', 'Calendar'],
+      Classroom: ['Attendance Sheet', 'Notice Board', 'Lab Coat', 'Compass Box', 'Roll Number', 'Hall Ticket', 'Notice Slip', 'School Bell', 'Staff Room', 'Chalk Dust', 'Answer Sheet', 'Project Chart', 'Glue Stick', 'Graph Paper', 'School Diary', 'Notice Circular', 'Class Monitor', 'Time Table', 'Lab Partner', 'PT Period'],
+      Transport: ['Signal', 'Crossing', 'Platform', 'Ticket Window', 'Steering Wheel', 'Gear Stick', 'Seat Belt', 'Helmet Strap', 'Horn', 'Indicator', 'Brake', 'Accelerator', 'Rear View Mirror', 'Bumper', 'Windshield', 'Parking Ticket', 'Fuel Tank', 'Handlebar', 'Wiper', 'Headlight'],
+      Fashion: ['Sneakers', 'Blazer', 'Boots', 'Earrings', 'Necklace', 'Bracelet', 'Anklet', 'Waistcoat', 'Blouse', 'Dupatta', 'Handbag', 'Watch Strap', 'Denim Jacket', 'Beanie', 'Hairband', 'Brooch', 'Ring', 'Tie Pin', 'Pocket Square', 'Heels'],
+      Jewelry: ['Diamond Ring', 'Nose Pin', 'Mangalsutra', 'Bangle', 'Pendant', 'Cufflinks', 'Tiara', 'Stud Earrings', 'Chain', 'Charm', 'Brooch', 'Anklet', 'Gemstone', 'Ruby', 'Emerald', 'Pearl Necklace', 'Silver Ring', 'Gold Coin', 'Bracelet', 'Crown Jewel'],
+      FestivalItems: ['Diyas', 'Rangoli', 'Firecracker', 'Lantern', 'Garland', 'Gift Box', 'Confetti', 'Balloon', 'Cake Topper', 'Santa Hat', 'Pumpkin Lantern', 'Color Powder', 'Incense', 'Prayer Bell', 'Decor Lights', 'Flower Petals', 'Sparkler', 'Candles', 'Festival Banner', 'Sweet Box'],
+      HomeAppliances: ['Mixer', 'Toaster', 'Microwave', 'Induction Cooktop', 'Air Fryer', 'Vacuum Cleaner', 'Room Heater', 'Air Conditioner', 'Water Purifier', 'Geyser', 'Iron', 'Hair Dryer', 'Dishwasher', 'Rice Cooker', 'Juicer', 'Blender', 'Exhaust Fan', 'Inverter', 'Cooler', 'Dehumidifier'],
+      MobileApps: ['Maps', 'Calendar', 'Notes', 'Camera App', 'Gallery', 'Weather App', 'Alarm App', 'Music App', 'Banking App', 'Cab App', 'Food Delivery App', 'Shopping App', 'Scanner App', 'Video Call App', 'Game App', 'Wallet App', 'Health App', 'Podcast App', 'Photo Editor', 'Language App'],
+      Internet: ['Browser', 'Search Bar', 'Tab', 'Bookmark', 'Download', 'Upload', 'Screenshot', 'Captcha', 'OTP', 'Password Reset', 'Cloud Storage', 'Website', 'Link', 'Spam Folder', 'Email Draft', 'Notification Bell', 'Chat Window', 'QR Scan', 'Server', 'Screenshot Tool'],
+      Kitchenware: ['Kettle', 'Pressure Cooker', 'Ladle', 'Whisk', 'Peeler', 'Rolling Pin', 'Tiffin Box', 'Spice Rack', 'Cutting Board', 'Lunch Plate', 'Tea Strainer', 'Measuring Cup', 'Oven Tray', 'Colander', 'Mortar', 'Pestle', 'Apron', 'Jar', 'Can Opener', 'Bottle Opener'],
+      Furniture: ['Recliner', 'Stool', 'Bean Bag', 'Study Table', 'Bunk Bed', 'Cabinet', 'Shelf', 'Shoe Rack', 'Dresser', 'Dining Chair', 'Bench Seat', 'Nightstand', 'Coat Stand', 'Ottoman', 'Swing Chair', 'TV Unit', 'Folding Table', 'Drawer Chest', 'Corner Table', 'Bookshelf'],
+      Cities: ['Mumbai', 'Delhi', 'Bengaluru', 'Hyderabad', 'Chennai', 'Kolkata', 'Jaipur', 'Lucknow', 'Pune', 'Ahmedabad', 'Surat', 'Patna', 'Bhopal', 'Indore', 'Nagpur', 'Goa', 'Udaipur', 'Agra', 'Varanasi', 'Mysuru'],
+      Countries: ['India', 'Japan', 'France', 'Brazil', 'Canada', 'Mexico', 'Italy', 'Spain', 'Egypt', 'Kenya', 'Nepal', 'Bhutan', 'Russia', 'China', 'Australia', 'Germany', 'Norway', 'Sweden', 'Thailand', 'Vietnam'],
+      Flags: ['Tricolor', 'Union Jack', 'Stars and Stripes', 'Rising Sun', 'Maple Leaf', 'Crescent Moon', 'Southern Cross', 'Dragon Flag', 'Blue Cross', 'Red Circle', 'White Star', 'Golden Lion', 'Horizontal Bands', 'Vertical Bands', 'National Emblem'],
+      Professions: ['Architect', 'Accountant', 'Journalist', 'Librarian', 'Electrician', 'Plumber', 'Veterinarian', 'Receptionist', 'Cashier', 'Broker', 'Entrepreneur', 'Scientist', 'Designer', 'Animator', 'Pilot', 'Sailor', 'Coach', 'Director', 'Editor', 'Translator'],
+      Entertainment: ['Stand Up Comedy', 'Magic Show', 'Circus', 'Puppet Show', 'Quiz Night', 'Talent Show', 'Reality Show', 'Podcast', 'Live Stream', 'Street Performance', 'Play', 'Musical', 'Game Show', 'Award Night', 'Fashion Show', 'News Debate', 'Radio Show', 'Documentary', 'Short Film', 'Vlog'],
+      SchoolSubjects: ['Mathematics', 'Physics', 'Chemistry', 'Biology', 'History', 'Geography', 'Economics', 'Civics', 'Art', 'Music', 'Computer Science', 'Physical Education', 'English Literature', 'Grammar', 'Statistics', 'Political Science', 'Psychology', 'Sociology', 'Environmental Science', 'Philosophy'],
+      BodyActions: ['Blink', 'Smile', 'Run', 'Jump', 'Whistle', 'Clap', 'Wave', 'Point', 'Nod', 'Wink', 'Stretch', 'Crawl', 'Dance', 'Laugh', 'Cry', 'Sneeze', 'Yawn', 'Hug', 'Kick', 'Balance']
     });
 
     const chameleonWords = Object.entries(chameleonWordBank).flatMap(([category, words]) =>
@@ -1687,6 +1797,354 @@
       'Things used during camping'
     );
 
+    bombCategories.push(
+      'Indian desserts',
+      'World desserts',
+      'Things in a bakery',
+      'Things in a cafeteria',
+      'Things in a hostel room',
+      'Things in a locker',
+      'Things in a science lab',
+      'Things in a music room',
+      'Things in an art room',
+      'Things in a computer lab',
+      'Things in a toy box',
+      'Things in a toolbox',
+      'Things in a sewing kit',
+      'Things in a medicine box',
+      'Things in a pantry',
+      'Things in a prayer room',
+      'Things in a jewelry box',
+      'Things in a suitcase pocket',
+      'Things in a camera bag',
+      'Things in a gym bag',
+      'Things in a cricket kit',
+      'Things in a football kit',
+      'Things in a dance studio',
+      'Things in a recording studio',
+      'Things in a garage',
+      'Things in a bookshop',
+      'Things in a flower shop',
+      'Things in a pharmacy',
+      'Things in a salon',
+      'Things in an aquarium',
+      'Things in a zoo',
+      'Things in a museum',
+      'Things in an office drawer',
+      'Things in a meeting room',
+      'Things in a classroom bag',
+      'Things in a school corridor',
+      'Things in a cafeteria tray',
+      'Things in a park bench area',
+      'Things in a playground',
+      'Things in a skate park',
+      'Things in a water park',
+      'Things in a cricket stadium',
+      'Things in a football stadium',
+      'Things in a movie theater',
+      'Things in a mall food court',
+      'Things in a train coach',
+      'Things in a metro coach',
+      'Things in an airport lounge',
+      'Things in a cockpit',
+      'Things in a ship cabin',
+      'Things in a hotel room',
+      'Things in a hotel bathroom',
+      'Things in a reception area',
+      'Things in a wedding stage',
+      'Things in a birthday setup',
+      'Things in a festival market',
+      'Things in a temple fair',
+      'Things in a village',
+      'Things in a farm field',
+      'Things in a forest',
+      'Things in a desert',
+      'Things on a mountain',
+      'Things near a river',
+      'Things near the sea',
+      'Things during sunrise',
+      'Things during sunset',
+      'Things during monsoon',
+      'Things during winter',
+      'Things during summer',
+      'Things during exams',
+      'Things during holidays',
+      'Things during weddings',
+      'Things during school assembly',
+      'Things during sports day',
+      'Things during shopping',
+      'Things during a road trip',
+      'Things during a flight',
+      'Things during a train trip',
+      'Things during camping',
+      'Things during cooking',
+      'Things during cleaning',
+      'Things during painting',
+      'Things during gardening',
+      'Things during laundry',
+      'Things during breakfast',
+      'Things during dinner',
+      'Things during a movie night',
+      'Things during a concert',
+      'Things during a birthday party',
+      'Things during a sleepover',
+      'Things during a hospital visit',
+      'Things during a haircut',
+      'Things during prayer',
+      'Things during rain',
+      'Things during a storm',
+      'Things people misplace',
+      'Things people queue for',
+      'Things people screenshot',
+      'Things people recharge',
+      'Things people spill',
+      'Things people stitch',
+      'Things people carry daily',
+      'Things people borrow from friends',
+      'Things people buy online',
+      'Things people sell online',
+      'Things people search online',
+      'Things people mute',
+      'Things people bookmark',
+      'Things people recycle',
+      'Things people frame',
+      'Things people donate',
+      'Things people complain about',
+      'Things people celebrate with',
+      'Things people whisper',
+      'Things people shout',
+      'Things that crack',
+      'Things that freeze',
+      'Things that rust',
+      'Things that stain',
+      'Things that sparkle',
+      'Things that evaporate',
+      'Things that leak',
+      'Things that snap',
+      'Things that scroll',
+      'Things that vibrate',
+      'Things that blink',
+      'Things that fold flat',
+      'Things that stack',
+      'Things that twist',
+      'Things that spread',
+      'Things that attract kids',
+      'Things that attract crowds',
+      'Things that attract insects',
+      'Things that attract light',
+      'Things that scare birds',
+      'Things that save time',
+      'Things that waste time',
+      'Things that feel premium',
+      'Things that smell fresh',
+      'Things that smell burnt',
+      'Things that feel cold',
+      'Things that feel warm',
+      'Things that feel fluffy',
+      'Things that feel rough',
+      'Things that feel slippery',
+      'Things with zippers',
+      'Things with lids',
+      'Things with straps',
+      'Things with wheels and handles',
+      'Things with antennas',
+      'Things with plugs',
+      'Things with labels',
+      'Things with mirrors',
+      'Things with ropes',
+      'Things with caps',
+      'Things with pockets and buttons',
+      'Things with screens and speakers',
+      'Things for a picnic',
+      'Things for a festival',
+      'Things for a first date',
+      'Things for a birthday',
+      'Things for a wedding',
+      'Things for a road trip',
+      'Things for a classroom',
+      'Things for a doctor',
+      'Things for a chef',
+      'Things for a gamer',
+      'Things for a photographer',
+      'Things for a singer',
+      'Things for a dancer',
+      'Things for a traveler',
+      'Things for a student',
+      'Things for a teacher',
+      'Things for a mechanic',
+      'Things for a farmer',
+      'Things for a painter',
+      'Things for a rainy day'
+    );
+
+    const neverHaveIEverPrompts = [
+      'Never have I ever bunked a class.',
+      'Never have I ever broken a phone screen.',
+      'Never have I ever lied about being busy.',
+      'Never have I ever eaten someone else’s fries.',
+      'Never have I ever fallen asleep in public.',
+      'Never have I ever laughed at the wrong moment.',
+      'Never have I ever forgotten a birthday.',
+      'Never have I ever sent a message to the wrong person.',
+      'Never have I ever sung loudly when alone.',
+      'Never have I ever blamed the internet for being late.',
+      'Never have I ever hidden snacks.',
+      'Never have I ever cried during a movie.',
+      'Never have I ever stayed awake all night.',
+      'Never have I ever lost money and pretended it was fine.',
+      'Never have I ever Googled myself.',
+      'Never have I ever danced without music.',
+      'Never have I ever worn clothes inside out by mistake.',
+      'Never have I ever snooped through old photos.',
+      'Never have I ever forgotten why I entered a room.',
+      'Never have I ever been scared of a tiny insect.',
+      'Never have I ever rewatched a series instead of starting a new one.',
+      'Never have I ever taken food from the fridge at midnight.',
+      'Never have I ever pretended to know a song.',
+      'Never have I ever dropped food on myself.',
+      'Never have I ever laughed so hard I could not speak.',
+      'Never have I ever missed a train or bus because I was slow.',
+      'Never have I ever copied homework.',
+      'Never have I ever deleted a message after sending it.',
+      'Never have I ever fallen for fake news.',
+      'Never have I ever made a terrible haircut decision.'
+    ];
+
+    neverHaveIEverPrompts.push(
+      'Never have I ever forgotten my own phone number.',
+      'Never have I ever called someone and hoped they would not pick up.',
+      'Never have I ever searched for a word mid-conversation.',
+      'Never have I ever laughed during a serious situation.',
+      'Never have I ever eaten dessert before lunch.',
+      'Never have I ever taken a photo of food before eating it.',
+      'Never have I ever faked confidence.',
+      'Never have I ever worn mismatched socks on purpose or by mistake.',
+      'Never have I ever hidden a bad grade.',
+      'Never have I ever forgotten someone immediately after meeting them.',
+      'Never have I ever answered a question without hearing it properly.',
+      'Never have I ever acted like I knew directions when I did not.',
+      'Never have I ever left home and then come back for something important.',
+      'Never have I ever said yes just to avoid explaining myself.',
+      'Never have I ever pretended my battery was low.',
+      'Never have I ever used a calculator for simple maths.',
+      'Never have I ever broken something and blamed gravity.',
+      'Never have I ever packed at the last minute.',
+      'Never have I ever forgotten an umbrella on a rainy day.',
+      'Never have I ever laughed at my own joke first.',
+      'Never have I ever opened the fridge without knowing what I wanted.',
+      'Never have I ever watched spoilers anyway.',
+      'Never have I ever bought something only because it looked cool.',
+      'Never have I ever sent a voice note and regretted it.',
+      'Never have I ever worn perfume or deodorant twice because I forgot.',
+      'Never have I ever been weirdly competitive about a tiny game.',
+      'Never have I ever fallen asleep while pretending to stay awake.',
+      'Never have I ever googled a symptom and panicked.',
+      'Never have I ever eaten too much at a wedding.',
+      'Never have I ever lied about my location.',
+      'Never have I ever practiced a conversation in advance.',
+      'Never have I ever reread my own message ten times before sending.',
+      'Never have I ever stared at a snack shelf for too long.',
+      'Never have I ever bought stationery I did not need.',
+      'Never have I ever replayed an embarrassing moment for no reason.',
+      'Never have I ever dropped my phone on my face.',
+      'Never have I ever worn sunglasses just for style indoors.',
+      'Never have I ever forgotten where I parked.',
+      'Never have I ever taken the wrong charger.',
+      'Never have I ever judged a place by its washroom.',
+      'Never have I ever cried laughing.',
+      'Never have I ever hidden from someone after seeing them first.',
+      'Never have I ever changed outfits more than once before leaving.',
+      'Never have I ever danced in front of a mirror.',
+      'Never have I ever eaten the spiciest thing and regretted it instantly.',
+      'Never have I ever stayed longer at an event for the food.',
+      'Never have I ever pretended to be on a call.',
+      'Never have I ever watched one more episode and ruined my sleep.',
+      'Never have I ever lost a pen within five minutes.',
+      'Never have I ever accidentally liked an old photo.',
+      'Never have I ever opened a bag of chips upside down.',
+      'Never have I ever misunderstood lyrics for years.',
+      'Never have I ever talked to myself in public.',
+      'Never have I ever searched for my own lost glasses while wearing them.',
+      'Never have I ever made tea or coffee and forgotten it somewhere.',
+      'Never have I ever worn a hoodie because it felt safe.',
+      'Never have I ever used too many tabs in a browser.',
+      'Never have I ever forgotten an important password.',
+      'Never have I ever bought a gift late.',
+      'Never have I ever taken a screenshot instead of writing it down.',
+      'Never have I ever remembered a comeback too late.',
+      'Never have I ever sent a meme instead of replying properly.',
+      'Never have I ever promised to sleep early and failed.',
+      'Never have I ever entered the wrong classroom or room.',
+      'Never have I ever become emotional over a fictional character.',
+      'Never have I ever used a shopping bag as a dustbin.',
+      'Never have I ever been more excited about snacks than the event.',
+      'Never have I ever copied a hairstyle from a celebrity.',
+      'Never have I ever guessed a song in two seconds and felt proud.',
+      'Never have I ever checked the fridge twice in a row.',
+      'Never have I ever left a group chat on mute forever.',
+      'Never have I ever gotten ready in under five minutes.',
+      'Never have I ever celebrated cancelling a plan.',
+      'Never have I ever forgotten my own age for a second.',
+      'Never have I ever worried about a text that was not that deep.',
+      'Never have I ever accidentally worn a shirt inside out.',
+      'Never have I ever saved a contact and never texted them.',
+      'Never have I ever asked a question and interrupted the answer.',
+      'Never have I ever been afraid of a harmless dog.',
+      'Never have I ever eaten food straight from the pan.',
+      'Never have I ever smiled at a stranger by mistake and kept walking awkwardly.',
+      'Never have I ever missed a call and then avoided calling back.',
+      'Never have I ever copied and pasted the wrong thing.',
+      'Never have I ever forgotten someone was on speaker.',
+      'Never have I ever felt too lazy to switch off the light.',
+      'Never have I ever fallen asleep in a car instantly.',
+      'Never have I ever taken a “quick nap” that became serious sleep.',
+      'Never have I ever stared at the clock waiting for food.',
+      'Never have I ever read old chats for entertainment.',
+      'Never have I ever lost something and found it in my own hand.',
+      'Never have I ever tried to look casual after tripping.',
+      'Never have I ever promised “five minutes” and meant twenty.',
+      'Never have I ever worn the same favorite outfit too often.',
+      'Never have I ever pretended not to see a message.',
+      'Never have I ever said “I am almost there” while still at home.',
+      'Never have I ever gone somewhere mainly for the air conditioning.',
+      'Never have I ever treated a queue like a personal challenge.',
+      'Never have I ever forgotten a friend’s nickname origin.',
+      'Never have I ever walked into a room and forgotten the purpose immediately.',
+      'Never have I ever hidden under a blanket to avoid responsibilities.',
+      'Never have I ever watched recipe videos without planning to cook.'
+    );
+
+    const letterLinkPairs = [
+      ['B', 'T'], ['B', 'N'], ['C', 'T'], ['C', 'K'], ['D', 'R'], ['D', 'N'],
+      ['F', 'T'], ['F', 'R'], ['G', 'E'], ['G', 'T'], ['H', 'T'], ['J', 'P'],
+      ['L', 'D'], ['L', 'K'], ['M', 'N'], ['M', 'T'], ['P', 'K'], ['P', 'N'],
+      ['R', 'T'], ['R', 'N'], ['S', 'T'], ['S', 'E'], ['T', 'P'], ['T', 'R'],
+      ['W', 'R'], ['W', 'N'], ['C', 'E'], ['B', 'R'], ['P', 'T'], ['M', 'K']
+    ];
+
+    letterLinkPairs.push(
+      ['A', 'E'], ['A', 'T'], ['A', 'N'], ['A', 'R'], ['B', 'E'], ['B', 'K'],
+      ['B', 'S'], ['C', 'R'], ['C', 'N'], ['C', 'S'], ['D', 'E'], ['D', 'T'],
+      ['D', 'S'], ['E', 'R'], ['F', 'N'], ['F', 'K'], ['G', 'N'], ['G', 'R'],
+      ['H', 'N'], ['H', 'R'], ['J', 'R'], ['K', 'E'], ['K', 'T'], ['L', 'N'],
+      ['L', 'S'], ['M', 'E'], ['M', 'R'], ['N', 'T'], ['N', 'R'], ['P', 'R'],
+      ['P', 'S'], ['Q', 'T'], ['R', 'K'], ['R', 'E'], ['S', 'N'], ['S', 'R'],
+      ['T', 'N'], ['T', 'S'], ['U', 'T'], ['V', 'E'], ['V', 'R'], ['W', 'T'],
+      ['Y', 'N'], ['Z', 'A'], ['A', 'L'], ['B', 'L'], ['C', 'L'], ['D', 'L'],
+      ['F', 'L'], ['G', 'L'], ['H', 'L'], ['K', 'L'], ['L', 'T'], ['M', 'L'],
+      ['N', 'L'], ['P', 'L'], ['R', 'L'], ['S', 'L'], ['T', 'L'], ['W', 'L'],
+      ['A', 'D'], ['B', 'D'], ['C', 'D'], ['D', 'D'], ['E', 'D'], ['F', 'D'],
+      ['G', 'D'], ['H', 'D'], ['L', 'P'], ['M', 'P'], ['N', 'P'], ['P', 'D'],
+      ['R', 'P'], ['S', 'P'], ['T', 'D'], ['W', 'P'], ['A', 'M'], ['B', 'M'],
+      ['C', 'M'], ['D', 'M'], ['F', 'M'], ['G', 'M'], ['H', 'M'], ['L', 'M'],
+      ['M', 'M'], ['N', 'M'], ['P', 'M'], ['R', 'M'], ['S', 'M'], ['T', 'M'],
+      ['W', 'M'], ['A', 'P'], ['B', 'P'], ['C', 'P'], ['D', 'P'], ['F', 'P'],
+      ['G', 'P'], ['H', 'P'], ['K', 'P'], ['L', 'R'], ['M', 'S'], ['N', 'S'],
+      ['P', 'E'], ['Q', 'N'], ['R', 'S'], ['S', 'K'], ['T', 'K'], ['V', 'T'],
+      ['W', 'S'], ['Y', 'T'], ['A', 'K'], ['A', 'S'], ['E', 'T'], ['I', 'T'],
+      ['O', 'N'], ['O', 'R'], ['U', 'N'], ['U', 'R'], ['I', 'N'], ['I', 'R']
+    );
+
     let players = [];
     let activeGame = null;
     let gameState = {};
@@ -1824,15 +2282,19 @@
 
     function artSvg(type) {
       const common = 'fill="none" stroke="#222532" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"';
-      const fill = '#118ab2';
-      const warn = '#ffd166';
-      const red = '#e84d5b';
+      const fill = '#2f85a8';
+      const warn = '#f0bd4e';
+      const red = '#dc5a70';
       const art = {
         crown: `<svg viewBox="0 0 80 80" aria-hidden="true"><path d="M15 55h50l4-32-17 14-12-22-12 22-17-14 4 32z" fill="${fill}"/><path d="M18 62h44" ${common}/><circle cx="40" cy="16" r="4" fill="${warn}"/></svg>`,
         mask: `<svg viewBox="0 0 80 80" aria-hidden="true"><path d="M15 27c11-7 39-7 50 0-1 22-10 34-25 34S16 49 15 27z" fill="${warn}"/><path d="M27 39h11M43 39h11M32 51c4 4 12 4 16 0" ${common}/></svg>`,
         bomb: `<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="38" cy="44" r="22" fill="${red}"/><path d="M51 25l8-8M57 14l7-5M58 24l8 1" ${common}/><path d="M25 39c3-6 8-9 15-9" ${common}/></svg>`,
         lizard: `<svg viewBox="0 0 80 80" aria-hidden="true"><path d="M15 48c13-22 34-27 50-9-9 20-32 27-50 9z" fill="${fill}"/><circle cx="53" cy="37" r="4" fill="#222532"/><path d="M21 52l-8 10M36 57l-2 12M44 28l4-12M56 31l10-8" ${common}/></svg>`,
-        notes: `<svg viewBox="0 0 80 80" aria-hidden="true"><rect x="18" y="12" width="44" height="56" rx="7" fill="${warn}"/><path d="M28 29h24M28 40h24M28 51h15" ${common}/><circle cx="52" cy="51" r="5" fill="${red}"/></svg>`
+        notes: `<svg viewBox="0 0 80 80" aria-hidden="true"><rect x="18" y="12" width="44" height="56" rx="7" fill="${warn}"/><path d="M28 29h24M28 40h24M28 51h15" ${common}/><circle cx="52" cy="51" r="5" fill="${red}"/></svg>`,
+        number: `<svg viewBox="0 0 80 80" aria-hidden="true"><rect x="16" y="14" width="48" height="52" rx="10" fill="${fill}"/><path d="M26 52l8-4V28h-6M47 33c0-3 2-6 6-6s6 2 6 5c0 3-2 5-4 7l-6 7h10" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>`,
+        spark: `<svg viewBox="0 0 80 80" aria-hidden="true"><path d="M39 12l6 14 14 6-14 6-6 14-6-14-14-6 14-6z" fill="${warn}"/><path d="M57 50l3 7 7 3-7 3-3 7-3-7-7-3 7-3zM20 48l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="${red}"/></svg>`,
+        letters: `<svg viewBox="0 0 80 80" aria-hidden="true"><rect x="12" y="16" width="24" height="48" rx="8" fill="${fill}"/><rect x="44" y="16" width="24" height="48" rx="8" fill="${warn}"/><path d="M21 52l3-20h1l3 20M20 45h8M52 32v20M52 32h8M52 42h6" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>`,
+        arrows: `<svg viewBox="0 0 80 80" aria-hidden="true"><rect x="12" y="14" width="56" height="52" rx="10" fill="${fill}"/><path d="M28 46V28M28 28l-7 7M28 28l7 7M52 34v18M52 52l-7-7M52 52l7-7" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>`
       };
       return art[type] || art.notes;
     }
@@ -1888,6 +2350,10 @@
       if (gameId === 'bomb') startBomb();
       if (gameId === 'chameleon') startChameleon();
       if (gameId === 'truths') startTruths();
+      if (gameId === 'secret-number') startSecretNumber();
+      if (gameId === 'never-ever') startNeverEver();
+      if (gameId === 'letter-link') startLetterLink();
+      if (gameId === 'up-down-duel') startUpDownDuel();
     }
 
     function renderRevealPhase(config) {
@@ -2353,6 +2819,441 @@
         gameState.writerIndex = (gameState.writerIndex + 1) % players.length;
         startTruths();
       });
+    }
+
+    function startSecretNumber() {
+      gameState.setterIndex = gameState.setterIndex || 0;
+      renderSecretNumberSetup();
+    }
+
+    function renderSecretNumberSetup() {
+      const setter = players[gameState.setterIndex % players.length];
+      $('#gameWorkspace').className = 'workspace';
+      $('#gameWorkspace').innerHTML = `
+        <div class="screen-panel">
+          <h2>${escapeHtml(setter.name)} sets the number</h2>
+          <p class="hint">Pick a secret target and a maximum range. Everyone else will guess blindly.</p>
+        </div>
+        <div class="statement-list">
+          <div class="statement">
+            <label class="label" for="secretMaxInput">Range max</label>
+            <input id="secretMaxInput" type="number" min="10" max="9999" value="100" inputmode="numeric">
+          </div>
+          <div class="statement">
+            <label class="label" for="secretNumberInput">Secret number</label>
+            <input id="secretNumberInput" type="number" min="1" max="100" value="42" inputmode="numeric">
+          </div>
+        </div>
+      `;
+      $('#gameActions').innerHTML = `
+        <button class="primary" id="lockSecretBtn" type="button">Lock number</button>
+        <button class="ghost" id="nextSetterBtn" type="button">Change setter</button>
+      `;
+
+      const maxInput = $('#secretMaxInput');
+      const numberInput = $('#secretNumberInput');
+      maxInput.addEventListener('input', () => {
+        const max = Math.max(10, Number(maxInput.value || 100));
+        numberInput.max = String(max);
+        if (Number(numberInput.value) > max) numberInput.value = String(max);
+      });
+
+      $('#nextSetterBtn').addEventListener('click', () => {
+        gameState.setterIndex = (gameState.setterIndex + 1) % players.length;
+        renderSecretNumberSetup();
+      });
+
+      $('#lockSecretBtn').addEventListener('click', () => {
+        const max = Math.max(10, Math.min(9999, Number(maxInput.value || 100)));
+        const secret = Math.max(1, Math.min(max, Number(numberInput.value || 0)));
+        if (!Number.isInteger(secret) || !Number.isInteger(max)) {
+          toast('Enter valid whole numbers.');
+          return;
+        }
+        gameState.setterId = setter.id;
+        gameState.secretMax = max;
+        gameState.secretNumber = secret;
+        gameState.secretGuessers = players.filter((player) => player.id !== setter.id);
+        gameState.secretGuessIndex = 0;
+        gameState.secretGuesses = [];
+        renderSecretGuessRound();
+      });
+    }
+
+    function renderSecretGuessRound() {
+      const guesser = gameState.secretGuessers[gameState.secretGuessIndex];
+      $('#gameWorkspace').innerHTML = `
+        <div class="screen-panel">
+          <h2>${escapeHtml(guesser.name)} guesses</h2>
+          <p class="hint">Guess a number from 1 to ${gameState.secretMax}. Only this player should look.</p>
+        </div>
+        <div class="statement-list">
+          <div class="statement">
+            <label class="label" for="secretGuessInput">Your guess</label>
+            <input id="secretGuessInput" type="number" min="1" max="${gameState.secretMax}" inputmode="numeric" placeholder="1 to ${gameState.secretMax}">
+          </div>
+        </div>
+      `;
+      $('#gameActions').innerHTML = '<button class="primary" id="lockSecretGuessBtn" type="button">Lock guess</button>';
+      $('#lockSecretGuessBtn').addEventListener('click', () => {
+        const guess = Number($('#secretGuessInput').value || 0);
+        if (!Number.isInteger(guess) || guess < 1 || guess > gameState.secretMax) {
+          toast(`Guess from 1 to ${gameState.secretMax}.`);
+          return;
+        }
+        gameState.secretGuesses.push({ playerId: guesser.id, guess });
+        if (gameState.secretGuessIndex < gameState.secretGuessers.length - 1) {
+          gameState.secretGuessIndex += 1;
+          renderSecretGuessRound();
+        } else {
+          finishSecretNumber();
+        }
+      });
+    }
+
+    function finishSecretNumber() {
+      const setter = players.find((player) => player.id === gameState.setterId);
+      const sorted = [...gameState.secretGuesses].sort((a, b) => {
+        const diffA = Math.abs(a.guess - gameState.secretNumber);
+        const diffB = Math.abs(b.guess - gameState.secretNumber);
+        if (diffA !== diffB) return diffA - diffB;
+        return a.guess - b.guess;
+      });
+      const bestDiff = Math.abs(sorted[0].guess - gameState.secretNumber);
+      const winners = sorted.filter((entry) => Math.abs(entry.guess - gameState.secretNumber) === bestDiff);
+      const exact = bestDiff === 0;
+      const winnerPoints = exact ? points.secretExact : points.secretClosest;
+      winners.forEach((winner) => addScore(winner.playerId, winnerPoints));
+      addScore(setter.id, points.secretSetterBonus);
+      renderResults(exact ? 'Exact hit' : 'Closest guess wins', [
+        `<strong>Setter:</strong> ${escapeHtml(setter.name)} +${points.secretSetterBonus}`,
+        `<strong>Secret number:</strong> ${gameState.secretNumber}`,
+        `<strong>Winner${winners.length > 1 ? 's' : ''}:</strong> ${winners.map((winner) => escapeHtml(players.find((player) => player.id === winner.playerId).name)).join(', ')} +${winnerPoints}`,
+        ...gameState.secretGuesses.map((entry) => `${escapeHtml(players.find((player) => player.id === entry.playerId).name)} guessed <strong>${entry.guess}</strong>`)
+      ]);
+    }
+
+    function startNeverEver() {
+      gameState.neverPrompt = pick(neverHaveIEverPrompts);
+      renderNeverEverRound();
+    }
+
+    function renderNeverEverRound() {
+      $('#gameWorkspace').className = 'workspace';
+      $('#gameWorkspace').innerHTML = `
+        <div class="screen-panel">
+          <h2>Never Have I Ever</h2>
+          <p class="hint">Tap everyone who <strong>has</strong> done this. Everyone else scores this round.</p>
+        </div>
+        <div class="secret-box">
+          <div>
+            <div class="label">Prompt</div>
+            <div class="big">${escapeHtml(gameState.neverPrompt)}</div>
+            <div class="sub">Be honest, then mark the players below.</div>
+          </div>
+        </div>
+        <div class="vote-list">
+          ${players.map((player) => `
+            <button class="choice" type="button" data-player="${player.id}">
+              <span>${escapeHtml(player.name)}</span>
+              <span class="muted">Has done it</span>
+            </button>
+          `).join('')}
+        </div>
+      `;
+      $('#gameActions').innerHTML = `
+        <button class="primary" id="scoreNeverBtn" type="button">Score round</button>
+        <button class="ghost" id="newNeverPromptBtn" type="button">New prompt</button>
+      `;
+      gameState.neverSelected = new Set();
+      $('#gameWorkspace').querySelectorAll('[data-player]').forEach((button) => {
+        button.addEventListener('click', () => {
+          const id = button.dataset.player;
+          if (gameState.neverSelected.has(id)) {
+            gameState.neverSelected.delete(id);
+            button.classList.remove('selected');
+          } else {
+            gameState.neverSelected.add(id);
+            button.classList.add('selected');
+          }
+        });
+      });
+      $('#newNeverPromptBtn').addEventListener('click', () => {
+        gameState.neverPrompt = pick(neverHaveIEverPrompts);
+        renderNeverEverRound();
+      });
+      $('#scoreNeverBtn').addEventListener('click', finishNeverEver);
+    }
+
+    function finishNeverEver() {
+      const hasDone = players.filter((player) => gameState.neverSelected.has(player.id));
+      const neverDone = players.filter((player) => !gameState.neverSelected.has(player.id));
+      if (!hasDone.length || !neverDone.length) {
+        players.forEach((player) => addScore(player.id, points.neverShared));
+        renderResults('Shared round', [
+          `<strong>Prompt:</strong> ${escapeHtml(gameState.neverPrompt)}`,
+          `Everyone gets <strong>${points.neverShared}</strong> points this time.`
+        ]);
+        return;
+      }
+      neverDone.forEach((player) => addScore(player.id, points.neverSurvivor));
+      renderResults('Round scored', [
+        `<strong>Prompt:</strong> ${escapeHtml(gameState.neverPrompt)}`,
+        `<strong>Never done it:</strong> ${neverDone.map((player) => escapeHtml(player.name)).join(', ')} +${points.neverSurvivor}`,
+        `<strong>Has done it:</strong> ${hasDone.map((player) => escapeHtml(player.name)).join(', ')}`
+      ], 'Next prompt', () => startNeverEver());
+    }
+
+    function startLetterLink() {
+      const [start, end] = pick(letterLinkPairs);
+      gameState.letterStart = start;
+      gameState.letterEnd = end;
+      renderLetterLinkRound();
+    }
+
+    function renderLetterLinkRound() {
+      $('#gameWorkspace').className = 'workspace';
+      $('#gameWorkspace').innerHTML = `
+        <div class="screen-panel">
+          <h2>Letter Link</h2>
+          <p class="hint">Find a word that starts with <strong>${gameState.letterStart}</strong> and ends with <strong>${gameState.letterEnd}</strong>. Players decide the winner themselves.</p>
+        </div>
+        <div class="timer-face">
+          <div>
+            <div class="label">Letters</div>
+            <div class="discussion-count">${gameState.letterStart} ... ${gameState.letterEnd}</div>
+            <p class="hint">Example pattern only. The word can be any length.</p>
+          </div>
+        </div>
+        <div class="vote-list">
+          ${players.map((player) => `
+            <button class="choice" type="button" data-winner="${player.id}">
+              <span>${escapeHtml(player.name)}</span>
+              <span class="muted">Tap if this player won</span>
+            </button>
+          `).join('')}
+        </div>
+      `;
+      $('#gameActions').innerHTML = `
+        <button class="primary" id="rerollLettersBtn" type="button">New letters</button>
+        <button class="ghost" id="noWinnerBtn" type="button">No winner</button>
+      `;
+      $('#gameWorkspace').querySelectorAll('[data-winner]').forEach((button) => {
+        button.addEventListener('click', () => finishLetterLink(button.dataset.winner));
+      });
+      $('#rerollLettersBtn').addEventListener('click', startLetterLink);
+      $('#noWinnerBtn').addEventListener('click', () => {
+        renderResults('No winner this round', [
+          `<strong>Letters:</strong> ${gameState.letterStart} ... ${gameState.letterEnd}`,
+          'No points were awarded.'
+        ], 'Try again', startLetterLink);
+      });
+    }
+
+    function finishLetterLink(winnerId) {
+      const winner = players.find((player) => player.id === winnerId);
+      addScore(winner.id, points.letterLinkWinner);
+      renderResults('Letter Link winner', [
+        `<strong>Letters:</strong> ${gameState.letterStart} ... ${gameState.letterEnd}`,
+        `<strong>Winner:</strong> ${escapeHtml(winner.name)} +${points.letterLinkWinner}`
+      ], 'Next letters', startLetterLink);
+    }
+
+    function startUpDownDuel() {
+      gameState.duelPicked = new Set();
+      renderDuelPlayerPicker();
+    }
+
+    function renderDuelPlayerPicker() {
+      $('#gameWorkspace').className = 'workspace';
+      $('#gameWorkspace').innerHTML = `
+        <div class="screen-panel">
+          <h2>Choose two players</h2>
+          <p class="hint">Up Down Duel is a 2-player game. Pick exactly two players from the list below.</p>
+        </div>
+        <div class="vote-list">
+          ${players.map((player) => `
+            <button class="choice" type="button" data-duel-player="${player.id}">
+              <span>${escapeHtml(player.name)}</span>
+              <span class="muted">Tap to include</span>
+            </button>
+          `).join('')}
+        </div>
+      `;
+      $('#gameActions').innerHTML = '<button class="primary" id="startDuelPlayersBtn" type="button" disabled>Start duel</button>';
+
+      $('#gameWorkspace').querySelectorAll('[data-duel-player]').forEach((button) => {
+        button.addEventListener('click', () => {
+          const id = button.dataset.duelPlayer;
+          if (gameState.duelPicked.has(id)) {
+            gameState.duelPicked.delete(id);
+            button.classList.remove('selected');
+          } else {
+            if (gameState.duelPicked.size === 2) return;
+            gameState.duelPicked.add(id);
+            button.classList.add('selected');
+          }
+          $('#startDuelPlayersBtn').disabled = gameState.duelPicked.size !== 2;
+        });
+      });
+
+      $('#startDuelPlayersBtn').addEventListener('click', () => {
+        gameState.duelPlayers = players.filter((player) => gameState.duelPicked.has(player.id));
+        gameState.duelSecrets = {};
+        gameState.duelSolved = {};
+        gameState.duelHints = {};
+        gameState.duelRound = 1;
+        gameState.duelTurn = 0;
+        renderDuelSetup(0);
+      });
+    }
+
+    function renderDuelSetup(index) {
+      const player = gameState.duelPlayers[index];
+      $('#gameWorkspace').className = 'workspace';
+      $('#gameWorkspace').innerHTML = `
+        <div class="screen-panel">
+          <h2>${escapeHtml(player.name)} sets a number</h2>
+          <p class="hint">Choose any whole number from 1 to 100. Only this player should look.</p>
+        </div>
+        <div class="statement-list">
+          <div class="statement">
+            <label class="label" for="duelSecretInput">Secret number</label>
+            <input id="duelSecretInput" type="number" min="1" max="100" inputmode="numeric" placeholder="1 to 100">
+          </div>
+        </div>
+      `;
+      $('#gameActions').innerHTML = `<button class="primary" id="lockDuelSecretBtn" type="button">${index === 0 ? 'Next player' : 'Start duel'}</button>`;
+      $('#lockDuelSecretBtn').addEventListener('click', () => {
+        const secret = Number($('#duelSecretInput').value || 0);
+        if (!Number.isInteger(secret) || secret < 1 || secret > 100) {
+          toast('Choose a whole number from 1 to 100.');
+          return;
+        }
+        gameState.duelSecrets[player.id] = secret;
+        gameState.duelSolved[player.id] = false;
+        gameState.duelHints[player.id] = [];
+        if (index === 0) {
+          renderDuelSetup(1);
+        } else {
+          renderDuelTurn();
+        }
+      });
+    }
+
+    function renderDuelTurn() {
+      const current = gameState.duelPlayers[gameState.duelTurn];
+      const target = gameState.duelPlayers[(gameState.duelTurn + 1) % 2];
+      const currentHints = gameState.duelHints[target.id] || [];
+      const targetHints = gameState.duelHints[current.id] || [];
+
+      $('#gameWorkspace').className = 'workspace';
+      $('#gameWorkspace').innerHTML = `
+        <div class="screen-panel">
+          <h2>${escapeHtml(current.name)} guesses</h2>
+          <p class="hint">Guess ${escapeHtml(target.name)}'s number. If your guess is high, you will see <strong>Down</strong>. If low, you will see <strong>Up</strong>.</p>
+        </div>
+        <div class="workspace two">
+          <div class="screen-panel">
+            <h3>Your hint history</h3>
+            <div class="log-list">
+              ${currentHints.length
+                ? currentHints.map((entry) => `<div class="result-line">Guess <strong>${entry.guess}</strong>: ${entry.hint}</div>`).join('')
+                : '<div class="result-line">No hints yet.</div>'}
+            </div>
+          </div>
+          <div class="screen-panel">
+            <h3>${escapeHtml(target.name)}'s hint history</h3>
+            <div class="log-list">
+              ${targetHints.length
+                ? targetHints.map((entry) => `<div class="result-line">Guess <strong>${entry.guess}</strong>: ${entry.hint}</div>`).join('')
+                : '<div class="result-line">No hints yet.</div>'}
+            </div>
+          </div>
+        </div>
+        <div class="statement-list">
+          <div class="statement">
+            <label class="label" for="duelGuessInput">Your guess</label>
+            <input id="duelGuessInput" type="number" min="1" max="100" inputmode="numeric" placeholder="1 to 100">
+          </div>
+        </div>
+      `;
+      $('#gameActions').innerHTML = '<button class="primary" id="lockDuelGuessBtn" type="button">Check guess</button>';
+      $('#lockDuelGuessBtn').addEventListener('click', () => handleDuelGuess(current, target));
+    }
+
+    function handleDuelGuess(current, target) {
+      const guess = Number($('#duelGuessInput').value || 0);
+      if (!Number.isInteger(guess) || guess < 1 || guess > 100) {
+        toast('Guess a whole number from 1 to 100.');
+        return;
+      }
+      const targetSecret = gameState.duelSecrets[target.id];
+      let hint = 'Correct';
+      if (guess > targetSecret) hint = 'Down';
+      if (guess < targetSecret) hint = 'Up';
+      gameState.duelHints[target.id].push({ guess, hint, by: current.id });
+      if (hint === 'Correct') {
+        gameState.duelSolved[target.id] = true;
+      }
+
+      const finished = Object.values(gameState.duelSolved).every(Boolean);
+      if (finished) {
+        finishUpDownDuel();
+        return;
+      }
+
+      if (gameState.duelTurn === 1) {
+        gameState.duelRound += 1;
+      }
+      gameState.duelTurn = (gameState.duelTurn + 1) % 2;
+      renderDuelFeedback(current, target, hint, guess);
+    }
+
+    function renderDuelFeedback(current, target, hint, guess) {
+      $('#gameWorkspace').className = 'workspace';
+      $('#gameWorkspace').innerHTML = `
+        <div class="timer-face">
+          <div>
+            <div class="label">${escapeHtml(current.name)} guessed ${guess}</div>
+            <div class="discussion-count">${hint}</div>
+            <p class="hint">${hint === 'Correct' ? `You found ${escapeHtml(target.name)}'s number.` : `Pass the phone to ${escapeHtml(target.name)} for the next turn.`}</p>
+          </div>
+        </div>
+      `;
+      $('#gameActions').innerHTML = '<button class="primary" id="nextDuelTurnBtn" type="button">Next turn</button>';
+      $('#nextDuelTurnBtn').addEventListener('click', renderDuelTurn);
+    }
+
+    function finishUpDownDuel() {
+      const playerA = gameState.duelPlayers[0];
+      const playerB = gameState.duelPlayers[1];
+      const aGuesses = gameState.duelHints[playerB.id].length;
+      const bGuesses = gameState.duelHints[playerA.id].length;
+      const lines = [
+        `<strong>${escapeHtml(playerA.name)}'s secret:</strong> ${gameState.duelSecrets[playerA.id]}`,
+        `<strong>${escapeHtml(playerB.name)}'s secret:</strong> ${gameState.duelSecrets[playerB.id]}`,
+        `${escapeHtml(playerA.name)} solved in <strong>${aGuesses}</strong> guess${aGuesses === 1 ? '' : 'es'}`,
+        `${escapeHtml(playerB.name)} solved in <strong>${bGuesses}</strong> guess${bGuesses === 1 ? '' : 'es'}`
+      ];
+
+      addScore(playerA.id, points.duelSolve);
+      addScore(playerB.id, points.duelSolve);
+
+      if (aGuesses < bGuesses) {
+        addScore(playerA.id, points.duelFirstSolve);
+        lines.push(`<strong>First solver:</strong> ${escapeHtml(playerA.name)} +${points.duelFirstSolve}`);
+      } else if (bGuesses < aGuesses) {
+        addScore(playerB.id, points.duelFirstSolve);
+        lines.push(`<strong>First solver:</strong> ${escapeHtml(playerB.name)} +${points.duelFirstSolve}`);
+      } else {
+        addScore(playerA.id, points.duelFirstSolve);
+        addScore(playerB.id, points.duelFirstSolve);
+        lines.push(`<strong>Tie:</strong> Both players solved in the same number of guesses. Both get +${points.duelFirstSolve}`);
+      }
+
+      lines.push(`Both players get <strong>${points.duelSolve}</strong> for cracking the other number.`);
+      renderResults('Up Down Duel complete', lines, 'Play duel again', startUpDownDuel);
     }
 
     function startBomb() {
