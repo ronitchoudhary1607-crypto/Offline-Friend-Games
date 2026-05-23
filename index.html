@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -850,6 +851,367 @@
       margin-top: 8px;
     }
 
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, .94);
+    }
+
+    .toggle-copy strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: .98rem;
+    }
+
+    .toggle-copy span {
+      display: block;
+      color: var(--muted);
+      font-size: .88rem;
+      line-height: 1.3;
+    }
+
+    .mode-switch {
+      position: relative;
+      width: 58px;
+      height: 34px;
+      flex: 0 0 auto;
+    }
+
+    .mode-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      position: absolute;
+    }
+
+    .mode-switch span {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background: rgba(220, 90, 112, .28);
+      border: 1px solid rgba(220, 90, 112, .18);
+      transition: background .18s ease;
+    }
+
+    .mode-switch span::after {
+      content: "";
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      left: 4px;
+      top: 4px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 4px 14px rgba(35, 36, 51, .16);
+      transition: transform .18s ease;
+    }
+
+    .mode-switch input:checked + span {
+      background: rgba(47, 133, 168, .3);
+      border-color: rgba(47, 133, 168, .2);
+    }
+
+    .mode-switch input:checked + span::after {
+      transform: translateX(24px);
+    }
+
+    .never-lair,
+    .never-results {
+      display: grid;
+      gap: 14px;
+      color: #f4f4f2;
+      position: relative;
+      isolation: isolate;
+    }
+
+    .never-lair::before,
+    .never-results::before {
+      content: "";
+      position: absolute;
+      inset: -18px -10px;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 42% 0%, rgba(255, 255, 255, .96), rgba(255, 255, 255, .36) 16%, rgba(255, 255, 255, 0) 40%),
+        linear-gradient(180deg, rgba(255, 255, 255, .18) 0%, rgba(255, 255, 255, 0) 24%),
+        linear-gradient(115deg, rgba(255, 255, 255, .18) 8%, rgba(255, 255, 255, 0) 24%),
+        linear-gradient(180deg, #111214 0%, #090a0b 56%, #000000 100%);
+      border-radius: calc(var(--radius) + 8px);
+      opacity: .98;
+      pointer-events: none;
+    }
+
+    .never-lair .screen-panel,
+    .never-lair .choice,
+    .never-lair .toggle-row,
+    .never-results .round-summary,
+    .never-results .score-card,
+    .never-results .result-pill {
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .015)),
+        linear-gradient(180deg, rgba(20, 22, 24, .96), rgba(5, 5, 6, .98));
+      border: 1px solid rgba(255, 255, 255, .16);
+      color: #f5f5f3;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .08),
+        0 18px 34px rgba(0, 0, 0, .42);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .never-lair .screen-panel::before,
+    .never-lair .choice::before,
+    .never-lair .toggle-row::before,
+    .never-stage::before,
+    .never-prompt-card::before,
+    .verdict-button::before,
+    .liar-banner::before,
+    .never-results .round-summary::before,
+    .never-results .score-card::before,
+    .never-results .result-pill::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(120deg, transparent 0 26%, rgba(255, 255, 255, .05) 26.5%, transparent 27% 65%, rgba(255, 255, 255, .025) 65.5%, transparent 66%),
+        linear-gradient(180deg, rgba(255, 255, 255, .03), rgba(255, 255, 255, 0));
+      pointer-events: none;
+      opacity: .82;
+    }
+
+    .never-lair .hint,
+    .never-lair .toggle-copy span,
+    .never-lair .choice .muted,
+    .never-results .result-pill,
+    .never-results .round-summary p {
+      color: rgba(235, 235, 233, .76);
+    }
+
+    .never-lair .label,
+    .never-results .rank,
+    .never-stage h2,
+    .never-prompt-card .big,
+    .never-results .round-summary h2 {
+      color: #ffffff;
+      text-shadow: 0 1px 12px rgba(255, 255, 255, .12);
+    }
+
+    .never-lair .toggle-copy strong,
+    .never-lair .verdict-button strong,
+    .never-lair .liar-banner,
+    .never-results .score-card strong,
+    .never-results .result-pill strong {
+      color: #f7f7f6;
+    }
+
+    .never-lair .choice.selected {
+      border-color: rgba(255, 255, 255, .48);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, .08), rgba(255, 255, 255, .02)),
+        linear-gradient(180deg, rgba(28, 30, 33, .98), rgba(7, 7, 8, 1));
+      box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, .08),
+        0 18px 34px rgba(0, 0, 0, .46);
+    }
+
+    .never-stage {
+      border: 1px solid rgba(255, 255, 255, .15);
+      border-radius: var(--radius);
+      background:
+        radial-gradient(circle at 44% -4%, rgba(255, 255, 255, .78), rgba(255, 255, 255, .15) 12%, rgba(255, 255, 255, 0) 34%),
+        linear-gradient(180deg, rgba(18, 20, 22, .95), rgba(2, 2, 3, 1));
+      color: #f4f4f1;
+      padding: 18px;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .08),
+        0 24px 46px rgba(0, 0, 0, .5);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .never-stage::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(112deg, rgba(255, 255, 255, .16) 10%, rgba(255, 255, 255, 0) 25%),
+        linear-gradient(180deg, rgba(255, 255, 255, .04), rgba(255, 255, 255, 0));
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+
+    .never-stage > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .never-stage h2 {
+      margin: 0 0 8px;
+      font-size: clamp(2.1rem, 10vw, 4rem);
+      line-height: .9;
+      font-weight: 950;
+      letter-spacing: 0;
+    }
+
+    .never-stage p {
+      margin: 0;
+      line-height: 1.48;
+      color: rgba(244, 244, 241, .84);
+    }
+
+    .never-phrase {
+      margin-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, .18);
+      background: rgba(255, 255, 255, .06);
+      color: #ffffff;
+      font-size: .9rem;
+      font-weight: 900;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08);
+    }
+
+    .never-prompt-card {
+      min-height: 240px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255, 255, 255, .16);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, .34), rgba(255, 255, 255, 0) 24%),
+        linear-gradient(180deg, rgba(20, 21, 23, .96), rgba(3, 3, 4, 1));
+      color: #f6f6f4;
+      padding: 22px;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .08),
+        0 22px 44px rgba(0, 0, 0, .48);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .never-prompt-card .big {
+      margin: 10px 0;
+      font-size: clamp(1.8rem, 10vw, 4rem);
+      line-height: .98;
+      font-weight: 950;
+      color: #ffffff;
+      overflow-wrap: anywhere;
+    }
+
+    .verdict-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .verdict-button {
+      min-height: 82px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255, 255, 255, .18);
+      background:
+        radial-gradient(circle at 50% -10%, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 28%),
+        linear-gradient(180deg, rgba(23, 25, 27, .98), rgba(5, 5, 6, 1));
+      color: #fff7e4;
+      text-align: left;
+      padding: 14px 16px;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 224, 155, .1),
+        0 16px 32px rgba(8, 7, 10, .3);
+      transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease, filter .16s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .verdict-button strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 1.04rem;
+      color: #ffffff;
+      text-transform: uppercase;
+    }
+
+    .verdict-button span {
+      display: block;
+      color: rgba(255, 247, 228, .72);
+      line-height: 1.35;
+      font-size: .88rem;
+    }
+
+    .verdict-button:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, .42);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .12),
+        0 20px 40px rgba(0, 0, 0, .5);
+      filter: brightness(1.05);
+    }
+
+    .liar-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .liar-banner {
+      border-radius: var(--radius);
+      padding: 14px;
+      background:
+        radial-gradient(circle at 50% -12%, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 26%),
+        linear-gradient(180deg, rgba(27, 29, 31, .96), rgba(7, 7, 8, 1));
+      border: 1px solid rgba(255, 255, 255, .18);
+      color: #f4f4f3;
+      font-weight: 900;
+      line-height: 1.45;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .never-results .round-summary,
+    .never-results .score-card,
+    .never-results .result-pill {
+      animation: popIn .24s ease both;
+    }
+
+    .never-results .round-summary h2 {
+      margin: 0 0 6px;
+    }
+
+    .never-results .score-card .rank {
+      background: rgba(255, 255, 255, .1);
+      color: #ffffff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08);
+    }
+
+    .never-results .score-card span:last-child,
+    .never-results .result-line strong,
+    .never-results .result-pill strong {
+      color: #ffffff;
+    }
+
+    .never-actions .primary,
+    .never-actions .ghost {
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, .08), rgba(255, 255, 255, .02)),
+        linear-gradient(180deg, rgba(20, 21, 23, .98), rgba(5, 5, 6, 1));
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, .18);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .08),
+        0 14px 30px rgba(0, 0, 0, .4);
+    }
+
+    .never-actions .primary:hover,
+    .never-actions .ghost:hover {
+      border-color: rgba(255, 255, 255, .4);
+      transform: translateY(-1px);
+    }
+
     .result-line {
       padding: 12px;
       line-height: 1.38;
@@ -905,6 +1267,333 @@
       margin: 0;
       color: var(--muted);
       line-height: 1.35;
+    }
+
+    .secret-lair {
+      display: grid;
+      gap: 14px;
+    }
+
+    .secret-lair.fullscreen {
+      min-height: calc(100svh - 108px);
+      align-content: stretch;
+    }
+
+    .secret-lair .screen-panel,
+    .secret-lair .statement,
+    .secret-lair .choice {
+      background:
+        linear-gradient(135deg, rgba(132, 92, 163, .22), transparent 50%),
+        linear-gradient(180deg, rgba(241, 233, 247, .94), rgba(255, 255, 255, .99));
+      border-color: rgba(132, 92, 163, .3);
+    }
+
+    .secret-banner {
+      border: 1px solid rgba(132, 92, 163, .34);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(135deg, rgba(72, 61, 100, .94), rgba(125, 83, 122, .96)),
+        #7d5c8d;
+      color: #f7f1fb;
+      padding: 16px;
+      box-shadow: 0 18px 44px rgba(52, 42, 69, .24);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .secret-banner::after {
+      content: "";
+      position: absolute;
+      inset: auto -28px -36px auto;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, .24), rgba(255, 255, 255, 0));
+      opacity: .72;
+    }
+
+    .secret-banner h2,
+    .secret-banner p,
+    .secret-banner .label {
+      position: relative;
+      z-index: 1;
+    }
+
+    .secret-banner h2 {
+      margin: 0 0 8px;
+      font-size: clamp(1.7rem, 8vw, 3.1rem);
+      line-height: .92;
+    }
+
+    .secret-banner p {
+      margin: 0;
+      color: rgba(247, 241, 251, .88);
+      line-height: 1.4;
+    }
+
+    .secret-range-board {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .range-box {
+      border: 1px solid rgba(114, 87, 143, .22);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, .96);
+      padding: 12px;
+      text-align: center;
+      box-shadow: 0 10px 22px rgba(62, 53, 77, .08);
+    }
+
+    .range-box strong {
+      display: block;
+      margin-top: 6px;
+      font-size: clamp(1.3rem, 7vw, 2.2rem);
+      color: #64477d;
+      overflow-wrap: anywhere;
+    }
+
+    .secret-log {
+      display: grid;
+      gap: 8px;
+    }
+
+    .secret-log .result-line {
+      background: rgba(255, 255, 255, .92);
+      border: 1px solid rgba(114, 87, 143, .16);
+      border-radius: var(--radius);
+    }
+
+    .vault-scene {
+      min-height: calc(100svh - 150px);
+      display: grid;
+      place-items: center;
+      border-radius: var(--radius);
+      background:
+        radial-gradient(circle at 50% 12%, rgba(243, 171, 215, .36), transparent 16rem),
+        radial-gradient(circle at 14% 82%, rgba(97, 197, 231, .2), transparent 14rem),
+        radial-gradient(circle at 88% 84%, rgba(255, 190, 114, .16), transparent 14rem),
+        linear-gradient(180deg, rgba(94, 66, 129, .98), rgba(55, 39, 77, .99));
+      border: 1px solid rgba(160, 109, 198, .42);
+      box-shadow: 0 26px 56px rgba(52, 42, 69, .28);
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      cursor: pointer;
+    }
+
+    .vault-scene:active {
+      transform: scale(.996);
+    }
+
+    .vault-scene::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, .03) 0 12px, transparent 12px 24px),
+        linear-gradient(180deg, rgba(255, 255, 255, .05), transparent 45%);
+      pointer-events: none;
+    }
+
+    .vault-door {
+      width: min(88vw, 340px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 30% 28%, rgba(255, 255, 255, .28), transparent 24%),
+        linear-gradient(180deg, #85709e, #5b496f);
+      border: 8px solid #d9cdea;
+      box-shadow: inset 0 0 0 6px rgba(56, 44, 73, .26), 0 16px 34px rgba(26, 18, 36, .26);
+      position: absolute;
+      animation: vaultWobble .74s ease both;
+    }
+
+    .vault-door::before,
+    .vault-door::after {
+      content: "";
+      position: absolute;
+      inset: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(255, 255, 255, .22);
+      border-radius: 999px;
+    }
+
+    .vault-door::before {
+      width: 72%;
+      height: 8px;
+    }
+
+    .vault-door::after {
+      width: 8px;
+      height: 72%;
+    }
+
+    .beast-pop {
+      width: min(94vw, 520px);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, .98);
+      border: 2px solid rgba(132, 92, 163, .3);
+      box-shadow: 0 22px 50px rgba(25, 17, 35, .28);
+      padding: 18px 18px 20px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      animation: beastRise .9s cubic-bezier(.18, .76, .22, 1.15) both;
+    }
+
+    .beast-pop .label {
+      color: #6f4f87;
+    }
+
+    .beast-name {
+      margin: 8px 0 10px;
+      font-size: clamp(2.8rem, 18vw, 6rem);
+      line-height: .88;
+      font-weight: 950;
+      letter-spacing: 0;
+    }
+
+    .beast-name.pig {
+      color: #db6f88;
+    }
+
+    .beast-name.donkey {
+      color: #6d5f8f;
+    }
+
+    .beast-name.hippo {
+      color: #53698b;
+    }
+
+    .beast-name.lion {
+      color: #d88d2d;
+      animation: lionPulse .6s ease-in-out infinite alternate;
+    }
+
+    .beast-copy {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .range-shout {
+      margin-top: 12px;
+      padding: 11px 12px;
+      border-radius: var(--radius);
+      background: rgba(132, 92, 163, .1);
+      color: #5c456e;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .punishment-card {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, rgba(240, 189, 78, .2), rgba(220, 90, 112, .12));
+      border: 1px dashed rgba(132, 92, 163, .34);
+      color: #513b63;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .emoji-storm {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .emoji-drop {
+      position: absolute;
+      top: -12%;
+      font-size: clamp(2rem, 8vw, 4.4rem);
+      opacity: .92;
+      animation: emojiRain 2.4s linear infinite;
+      filter: drop-shadow(0 4px 8px rgba(31, 17, 44, .28));
+    }
+
+    .emoji-drop:nth-child(2n) {
+      animation-duration: 1.6s;
+    }
+
+    .emoji-drop:nth-child(3n) {
+      animation-duration: 2.8s;
+    }
+
+    .emoji-drop:nth-child(4n) {
+      animation-delay: -.4s;
+    }
+
+    .emoji-drop:nth-child(5n) {
+      animation-delay: -.9s;
+    }
+
+    .tap-continue {
+      margin-top: 14px;
+      color: #6d5b80;
+      font-size: .93rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    @keyframes vaultWobble {
+      0% {
+        transform: scale(.82) rotate(-8deg);
+        opacity: 0;
+      }
+      55% {
+        transform: scale(1.02) rotate(4deg);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+      }
+    }
+
+    @keyframes beastRise {
+      0% {
+        opacity: 0;
+        transform: translateY(26px) scale(.84);
+      }
+      65% {
+        opacity: 1;
+        transform: translateY(-4px) scale(1.03);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes emojiRain {
+      from {
+        transform: translateY(-10%) rotate(0deg) scale(.8);
+        opacity: 0;
+      }
+      15% {
+        opacity: .92;
+      }
+      to {
+        transform: translateY(132%) rotate(24deg) scale(1.12);
+        opacity: 0;
+      }
+    }
+
+    @keyframes lionPulse {
+      from {
+        transform: scale(1);
+        text-shadow: 0 0 0 rgba(216, 141, 45, 0);
+      }
+      to {
+        transform: scale(1.06);
+        text-shadow: 0 0 24px rgba(216, 141, 45, .42);
+      }
     }
 
     .scoreboard-grid {
@@ -1206,7 +1895,7 @@
         title: 'Secret Number',
         min: 2,
         max: 99,
-        summary: 'One player sets a number. Closest guess wins.',
+        summary: 'One player locks a vault number. Everyone survives the beast roast.',
         art: 'number'
       },
       {
@@ -1235,24 +1924,43 @@
       }
     ];
 
-    const points = {
-      raja: 1000,
-      sipahi: 500,
-      mantri: 800,
-      chor: 100,
-      hiddenTeamWin: 500,
-      hiddenSoloWin: 2000,
-      bombSurvive: 300,
-      truthGuess: 400,
-      truthWriterFools: 800,
-      secretClosest: 900,
-      secretExact: 1300,
-      secretSetterBonus: 300,
-      neverSurvivor: 350,
-      neverShared: 150,
-      letterLinkWinner: 700,
-      duelSolve: 800,
-      duelFirstSolve: 400
+    const gamePoints = {
+      raja: {
+        Raja: 1000,
+        Sipahi: 500,
+        Mantri: 800,
+        Chor: 100
+      },
+      imposter: {
+        teamWin: 500,
+        imposterWin: 2000
+      },
+      chameleon: {
+        teamWin: 500,
+        chameleonWin: 2000
+      },
+      bomb: {
+        survive: 300
+      },
+      truths: {
+        correctGuess: 400,
+        writerFools: 800
+      },
+      secretNumber: {
+        exactWin: 1300,
+        setterBonus: 300
+      },
+      neverEver: {
+        survivor: 350,
+        sharedRound: 150
+      },
+      letterLink: {
+        winner: 700
+      },
+      upDownDuel: {
+        solve: 800,
+        firstSolve: 400
+      }
     };
 
     const imposterLocations = [
@@ -2114,6 +2822,98 @@
       'Never have I ever watched recipe videos without planning to cook.'
     );
 
+    const neverHaveIEverSpicyPrompts = [
+      'Never have I ever abused my friends during a game and acted innocent after.',
+      'Never have I ever dropped a full gaali after losing something tiny.',
+      'Never have I ever roasted a friend so hard the room went silent.',
+      'Never have I ever acted shameless just because my friends were worse.',
+      'Never have I ever lied with full confidence and zero evidence.',
+      'Never have I ever judged someone loudly and then done the same thing.',
+      'Never have I ever fought over something stupid like it was national duty.',
+      'Never have I ever said “bro trust me” right before disaster.',
+      'Never have I ever hyped a terrible idea and escaped blame.',
+      'Never have I ever sent a savage message and then overthought it.',
+      'Never have I ever pretended to be decent in front of family after full nonsense with friends.',
+      'Never have I ever laughed when a friend got roasted brutally.',
+      'Never have I ever used fake innocence after doing the most damage.',
+      'Never have I ever called someone useless in a game and then lost myself.',
+      'Never have I ever made a friend the villain for my own stupidity.',
+      'Never have I ever gossiped and then said “I am not judging”.',
+      'Never have I ever acted too cool after doing something embarrassing.',
+      'Never have I ever shamelessly stolen credit for an idea.',
+      'Never have I ever spoken big and delivered nonsense.',
+      'Never have I ever started drama just because I was bored.',
+      'Never have I ever taken a joke too far and then said “relax”.',
+      'Never have I ever cussed at my luck like it was a real person.',
+      'Never have I ever used emotional blackmail for snacks, seats, or plans.',
+      'Never have I ever blamed a friend for a plan I clearly ruined.',
+      'Never have I ever acted toxic in a game and then asked for a rematch.',
+      'Never have I ever laughed at someone’s fail before helping them.',
+      'Never have I ever behaved like a full menace in a group chat.',
+      'Never have I ever said “I was joking” after speaking facts too loudly.',
+      'Never have I ever teased a friend for their crush and then denied everything.',
+      'Never have I ever spoken nonsense with so much confidence that people believed me.',
+      'Never have I ever survived on pure bakwas in an argument.',
+      'Never have I ever called a plan dumb and still joined first.',
+      'Never have I ever made fun of a friend’s taste while mine was also trash.',
+      'Never have I ever hidden behind “dark humour” after saying something wild.',
+      'Never have I ever been extra shameless only because my best friends were present.',
+      'Never have I ever acted like the victim after causing full chaos.'
+    ];
+
+    const neverPhaseLines = [
+      'The room is quiet. That usually means danger.',
+      'One answer can ruin an otherwise peaceful evening.',
+      'Everyone looks supportive until the prompt appears.',
+      'The phone knows too much already.',
+      'This is where innocence goes to get cross-examined.',
+      'The shadows are listening. Choose carefully.',
+      'A calm face is rarely a clean face.',
+      'Tonight, eye contact counts as evidence.',
+      'The jury smells weakness.',
+      'A single tap can start a full investigation.',
+      'No one is breathing normally anymore.',
+      'This round was built for uncomfortable honesty.',
+      'Someone is about to get read for filth.',
+      'The silence before the answer is the best part.',
+      'You can lie, but your face may not cooperate.',
+      'A bad poker face is basically a confession.',
+      'The room does not need proof. It needs a reason.',
+      'Suspicion looks good on everyone tonight.',
+      'The beam is on. The excuses are off.',
+      'Every friend here just became a detective.',
+      'The prompt is simple. The consequences are not.',
+      'This is not a safe space. This is a jury box.',
+      'Someone is about to defend their whole personality.',
+      'The truth is heavy. The lie is louder.',
+      'One awkward smile and it is over for you.',
+      'This round is powered by side-eyes and bad decisions.',
+      'Even confidence looks suspicious in this lighting.',
+      'A nervous laugh can cost you the whole room.',
+      'Tonight, the group chat energy is fully in person.',
+      'The room is waiting for one weak answer.',
+      'This feels less like a game and more like a hearing.',
+      'Everyone suddenly remembers your past behavior.',
+      'You are one button away from a public trial.',
+      'No one came here to be fair.',
+      'The judge is your friend. That is the scary part.',
+      'The room wants drama, and you look available.',
+      'A clean answer has never looked less believable.',
+      'One prompt. Four opinions. Zero mercy.',
+      'The shadows in this room support gossip.',
+      'A tiny pause can become a giant accusation.',
+      'Truth and survival are not always the same thing.',
+      'The jury is awake and deeply unserious.',
+      'This is what trust issues look like in party mode.',
+      'Someone will absolutely overreact, and that is healthy.',
+      'You are not being judged. You are being studied.',
+      'The atmosphere says confession. The room says louder.',
+      'This round only needs one suspicious eyebrow raise.',
+      'The best lies always arrive with confidence.',
+      'One wrong tap and the legends begin.',
+      'This is the part where the room becomes a weapon.'
+    ];
+
     const letterLinkPairs = [
       ['B', 'T'], ['B', 'N'], ['C', 'T'], ['C', 'K'], ['D', 'R'], ['D', 'N'],
       ['F', 'T'], ['F', 'R'], ['G', 'E'], ['G', 'T'], ['H', 'T'], ['J', 'P'],
@@ -2145,12 +2945,44 @@
       ['O', 'N'], ['O', 'R'], ['U', 'N'], ['U', 'R'], ['I', 'N'], ['I', 'R']
     );
 
+    const secretPunishments = [
+      'Do 5 pushups like a haunted potato.',
+      'Do 6 situps and blame the vault.',
+      'Drink 3 sips of water with villain energy.',
+      'Speak like a ghost until the next guess.',
+      'Show your best donkey face for 3 seconds.',
+      'Do 5 invisible rope skips.',
+      'Roast your own guess in one sentence.',
+      'Do one dramatic slow clap.',
+      'Give the room a fake royal speech.',
+      'Do 4 squats and act betrayed.',
+      'Say “I trusted that number” with a straight face.',
+      'Take two runway steps of shame.',
+      'Strike one useless superhero pose.',
+      'Whisper “my maths betrayed me” to the room.',
+      'Do 5 air punches at your own bad luck.',
+      'Freeze for 2 seconds like a rejected action hero.',
+      'Say one theatrical “Nooooo” and continue.',
+      'Do 3 tiny jumps of embarrassment.',
+      'Apologize to the vault respectfully.',
+      'Announce your next guess like a movie trailer.',
+      'March in place for 4 steps.',
+      'Do one donkey bray, respectfully.',
+      'Pretend you meant to miss that badly.',
+      'Compliment the person who set the number.',
+      'Bow to the hippo and carry on.'
+    ];
+
     let players = [];
     let activeGame = null;
     let gameState = {};
     let timerId = null;
     let timerEndsAt = 0;
     let toastId = null;
+    let secretAutoAdvanceId = null;
+    let roarAudioContext = null;
+    let secretSetterOrder = [];
+    let lastSecretSetterId = '';
 
     const $ = (selector) => document.querySelector(selector);
 
@@ -2237,6 +3069,164 @@
       if (!player) return;
       player.score += amount;
       savePlayers();
+    }
+
+    function clearSecretAutoAdvance() {
+      if (secretAutoAdvanceId) clearTimeout(secretAutoAdvanceId);
+      secretAutoAdvanceId = null;
+    }
+
+    function getNextSecretSetterId() {
+      const ids = players.map((player) => player.id);
+      secretSetterOrder = secretSetterOrder.filter((id) => ids.includes(id));
+
+      if (!secretSetterOrder.length) {
+        secretSetterOrder = shuffle(ids);
+        if (lastSecretSetterId && secretSetterOrder.length > 1 && secretSetterOrder[0] === lastSecretSetterId) {
+          secretSetterOrder.push(secretSetterOrder.shift());
+        }
+      }
+
+      const nextId = secretSetterOrder.shift() || ids[0];
+      lastSecretSetterId = nextId;
+      return nextId;
+    }
+
+    function createGuessingOrder(setterId) {
+      const setterIndex = players.findIndex((player) => player.id === setterId);
+      return players
+        .slice(setterIndex + 1)
+        .concat(players.slice(0, setterIndex + 1))
+        .filter((player) => player.id !== setterId)
+        .map((player) => player.id);
+    }
+
+    function getSecretBeast(diff, span) {
+      if (diff === 0) {
+        return {
+          type: 'lion',
+          name: 'LION',
+          line: 'Dead-on. The vault flinched first.',
+          joke: 'That guess had main-character energy and suspicious levels of luck.'
+        };
+      }
+      const ratio = diff / Math.max(1, span);
+      if (ratio <= .12) {
+        return {
+          type: 'pig',
+          name: 'PIG',
+          line: 'Snout-level close. Embarrassing, but impressive.',
+          joke: 'You were one muddy leap away from glory.'
+        };
+      }
+      if (ratio <= .28) {
+        return {
+          type: 'donkey',
+          name: 'DONKEY',
+          line: 'Respectable chaos. Brains arrived late, but they arrived.',
+          joke: 'The number heard your guess and rolled its eyes.'
+        };
+      }
+      return {
+        type: 'hippo',
+        name: 'HIPPO',
+        line: 'You landed with the grace of a dramatic cupboard.',
+        joke: 'That guess did not miss. It moved to another postcode.'
+      };
+    }
+
+    function getSecretPunishment() {
+      if (!Array.isArray(gameState.secretPunishmentDeck) || !gameState.secretPunishmentDeck.length) {
+        gameState.secretPunishmentDeck = shuffle(secretPunishments);
+      }
+      return gameState.secretPunishmentDeck.pop();
+    }
+
+    function getSecretEmoji(type) {
+      return {
+        pig: '🐷',
+        donkey: '🫏',
+        hippo: '🦛',
+        lion: '🦁'
+      }[type] || '🎭';
+    }
+
+    function playRoarSound() {
+      try {
+        const AudioCtor = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtor) return;
+        roarAudioContext = roarAudioContext || new AudioCtor();
+        if (roarAudioContext.state === 'suspended') roarAudioContext.resume();
+        const now = roarAudioContext.currentTime;
+        const master = roarAudioContext.createGain();
+        master.gain.setValueAtTime(.0001, now);
+        master.gain.exponentialRampToValueAtTime(.16, now + .03);
+        master.gain.exponentialRampToValueAtTime(.0001, now + 1.1);
+        master.connect(roarAudioContext.destination);
+
+        const osc = roarAudioContext.createOscillator();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(110, now);
+        osc.frequency.exponentialRampToValueAtTime(58, now + .42);
+        osc.frequency.exponentialRampToValueAtTime(92, now + .85);
+
+        const mod = roarAudioContext.createOscillator();
+        mod.type = 'triangle';
+        mod.frequency.setValueAtTime(17, now);
+
+        const modGain = roarAudioContext.createGain();
+        modGain.gain.setValueAtTime(18, now);
+        mod.connect(modGain);
+        modGain.connect(osc.frequency);
+
+        const filter = roarAudioContext.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(520, now);
+        filter.Q.value = 1.1;
+
+        osc.connect(filter);
+        filter.connect(master);
+
+        osc.start(now);
+        mod.start(now);
+        osc.stop(now + 1.12);
+        mod.stop(now + 1.12);
+      } catch (error) {
+        // Audio is optional; the game should keep moving.
+      }
+    }
+
+    function getNeverHaveIEverPool() {
+      return gameState.neverVegMode === false
+        ? neverHaveIEverPrompts.concat(neverHaveIEverSpicyPrompts)
+        : neverHaveIEverPrompts;
+    }
+
+    function drawNeverHaveIEverPrompt() {
+      return pick(getNeverHaveIEverPool());
+    }
+
+    function drawNeverPhrase() {
+      if (!Array.isArray(gameState.neverPhraseDeck) || !gameState.neverPhraseDeck.length) {
+        gameState.neverPhraseDeck = shuffle(neverPhaseLines);
+      }
+      return gameState.neverPhraseDeck.pop();
+    }
+
+    function getNextNeverSeatId() {
+      const ids = players.map((player) => player.id);
+      gameState.neverSeatOrder = Array.isArray(gameState.neverSeatOrder)
+        ? gameState.neverSeatOrder.filter((id) => ids.includes(id))
+        : [];
+      if (!gameState.neverSeatOrder.length) {
+        gameState.neverSeatOrder = shuffle(ids);
+        if (gameState.neverLastSeatId && gameState.neverSeatOrder.length > 1 && gameState.neverSeatOrder[0] === gameState.neverLastSeatId) {
+          gameState.neverSeatOrder.push(gameState.neverSeatOrder.shift());
+        }
+      }
+      const nextId = gameState.neverSeatOrder.shift() || ids[0];
+      gameState.neverLastSeatId = nextId;
+      return nextId;
     }
 
     function getInitials(name) {
@@ -2341,9 +3331,11 @@
         return;
       }
       stopTimer();
+      clearSecretAutoAdvance();
       activeGame = gameId;
       gameState = {};
       switchView('game');
+      $('#gameActions').className = 'actions';
 
       if (gameId === 'raja') startRaja();
       if (gameId === 'imposter') startImposter();
@@ -2526,9 +3518,10 @@
       }, {});
     }
 
-    function renderResults(title, lines, primaryLabel = 'Play again', playAgain = () => startGame(activeGame)) {
+    function renderResults(title, lines, primaryLabel = 'Play again', playAgain = () => startGame(activeGame), themeClass = '') {
       const rankedPlayers = [...players].sort((a, b) => b.score - a.score);
-      $('#gameWorkspace').className = 'workspace';
+      $('#gameWorkspace').className = `workspace ${themeClass}`.trim();
+      $('#gameActions').className = themeClass === 'never-results' ? 'actions never-actions' : 'actions';
       $('#gameWorkspace').innerHTML = `
         <div class="round-summary">
           <h2>${escapeHtml(title)}</h2>
@@ -2603,12 +3596,7 @@
       const chor = players.find((player) => player.id === gameState.chor.playerId);
       const mantri = players.find((player) => player.id === gameState.mantri.playerId);
       const correct = guessId === chor.id;
-      const rolePoints = {
-        Raja: points.raja,
-        Sipahi: points.sipahi,
-        Mantri: points.mantri,
-        Chor: points.chor
-      };
+      const rolePoints = gamePoints.raja;
       gameState.assignments.forEach((assignment) => addScore(assignment.playerId, rolePoints[assignment.role]));
       renderResults(correct ? 'Mantri found Chor' : 'Chor escaped', [
         `<strong>Chor:</strong> ${escapeHtml(chor.name)}`,
@@ -2658,9 +3646,9 @@
       const accused = players.find((player) => player.id === accusedId);
       const found = accusedId === imposter.id;
       if (found) {
-        players.filter((player) => player.id !== imposter.id).forEach((player) => addScore(player.id, points.hiddenTeamWin));
+        players.filter((player) => player.id !== imposter.id).forEach((player) => addScore(player.id, gamePoints.imposter.teamWin));
       } else {
-        addScore(imposter.id, points.hiddenSoloWin);
+        addScore(imposter.id, gamePoints.imposter.imposterWin);
       }
       renderResults(found ? 'Imposter caught' : 'Imposter survived', [
         `<strong>Location:</strong> ${escapeHtml(gameState.location.place)}`,
@@ -2708,9 +3696,9 @@
       const accused = players.find((player) => player.id === accusedId);
       const found = accusedId === chameleon.id;
       if (found) {
-        players.filter((player) => player.id !== chameleon.id).forEach((player) => addScore(player.id, points.hiddenTeamWin));
+        players.filter((player) => player.id !== chameleon.id).forEach((player) => addScore(player.id, gamePoints.chameleon.teamWin));
       } else {
-        addScore(chameleon.id, points.hiddenSoloWin);
+        addScore(chameleon.id, gamePoints.chameleon.chameleonWin);
       }
       renderResults(found ? 'Chameleon caught' : 'Chameleon blended in', [
         `<strong>Word:</strong> ${escapeHtml(gameState.word.word)}`,
@@ -2807,9 +3795,9 @@
       const writer = players.find((player) => player.id === gameState.writerId);
       const totals = tallyVotes(gameState.votes);
       const correctVotes = gameState.votes.filter((vote) => Number(vote.choiceId) === gameState.lieIndex);
-      correctVotes.forEach((vote) => addScore(vote.voterId, points.truthGuess));
+      correctVotes.forEach((vote) => addScore(vote.voterId, gamePoints.truths.correctGuess));
       if (correctVotes.length < gameState.truthVoters.length) {
-        addScore(writer.id, points.truthWriterFools);
+        addScore(writer.id, gamePoints.truths.writerFools);
       }
       renderResults('The lie is out', [
         `<strong>Writer:</strong> ${escapeHtml(writer.name)}`,
@@ -2822,17 +3810,32 @@
     }
 
     function startSecretNumber() {
-      gameState.setterIndex = gameState.setterIndex || 0;
+      clearSecretAutoAdvance();
+      gameState.setterId = getNextSecretSetterId();
       renderSecretNumberSetup();
     }
 
     function renderSecretNumberSetup() {
-      const setter = players[gameState.setterIndex % players.length];
-      $('#gameWorkspace').className = 'workspace';
+      const setter = players.find((player) => player.id === gameState.setterId) || players[0];
+      $('#gameWorkspace').className = 'workspace secret-lair';
       $('#gameWorkspace').innerHTML = `
-        <div class="screen-panel">
+        <div class="secret-banner">
           <h2>${escapeHtml(setter.name)} sets the number</h2>
-          <p class="hint">Pick a secret target and a maximum range. Everyone else will guess blindly.</p>
+          <p>Pick the vault code and the range. Then sit back and judge everyone like a dramatic gargoyle.</p>
+        </div>
+        <div class="secret-range-board">
+          <div class="range-box">
+            <div class="label">Setter</div>
+            <strong>${escapeHtml(setter.name)}</strong>
+          </div>
+          <div class="range-box">
+            <div class="label">Minimum</div>
+            <strong>1</strong>
+          </div>
+          <div class="range-box">
+            <div class="label">Maximum</div>
+            <strong id="secretSetupRangeMax">100</strong>
+          </div>
         </div>
         <div class="statement-list">
           <div class="statement">
@@ -2856,10 +3859,11 @@
         const max = Math.max(10, Number(maxInput.value || 100));
         numberInput.max = String(max);
         if (Number(numberInput.value) > max) numberInput.value = String(max);
+        $('#secretSetupRangeMax').textContent = max.toLocaleString();
       });
 
       $('#nextSetterBtn').addEventListener('click', () => {
-        gameState.setterIndex = (gameState.setterIndex + 1) % players.length;
+        gameState.setterId = getNextSecretSetterId();
         renderSecretNumberSetup();
       });
 
@@ -2873,135 +3877,391 @@
         gameState.setterId = setter.id;
         gameState.secretMax = max;
         gameState.secretNumber = secret;
-        gameState.secretGuessers = players.filter((player) => player.id !== setter.id);
-        gameState.secretGuessIndex = 0;
+        gameState.secretMinBound = 1;
+        gameState.secretMaxBound = max;
+        gameState.secretGuessOrder = createGuessingOrder(setter.id);
+        gameState.secretGuessTurn = 0;
         gameState.secretGuesses = [];
+        gameState.secretPunishmentDeck = shuffle(secretPunishments);
         renderSecretGuessRound();
       });
     }
 
     function renderSecretGuessRound() {
-      const guesser = gameState.secretGuessers[gameState.secretGuessIndex];
+      clearSecretAutoAdvance();
+      const guesser = players.find((player) => player.id === gameState.secretGuessOrder[gameState.secretGuessTurn]);
+      const setter = players.find((player) => player.id === gameState.setterId);
+      const recent = gameState.secretGuesses.slice(-4).reverse();
+      $('#gameWorkspace').className = 'workspace secret-lair';
       $('#gameWorkspace').innerHTML = `
-        <div class="screen-panel">
+        <div class="secret-banner">
           <h2>${escapeHtml(guesser.name)} guesses</h2>
-          <p class="hint">Guess a number from 1 to ${gameState.secretMax}. Only this player should look.</p>
+          <p>${escapeHtml(setter.name)} locked the vault. Guess inside the live range before the beast judges you.</p>
+        </div>
+        <div class="secret-range-board">
+          <div class="range-box">
+            <div class="label">Live range</div>
+            <strong>${gameState.secretMinBound} to ${gameState.secretMaxBound}</strong>
+          </div>
+          <div class="range-box">
+            <div class="label">Target setter</div>
+            <strong>${escapeHtml(setter.name)}</strong>
+          </div>
+          <div class="range-box">
+            <div class="label">Last chaos</div>
+            <strong>${recent[0] ? escapeHtml(recent[0].playerName) : 'Fresh round'}</strong>
+          </div>
         </div>
         <div class="statement-list">
           <div class="statement">
             <label class="label" for="secretGuessInput">Your guess</label>
-            <input id="secretGuessInput" type="number" min="1" max="${gameState.secretMax}" inputmode="numeric" placeholder="1 to ${gameState.secretMax}">
+            <input id="secretGuessInput" type="number" min="${gameState.secretMinBound}" max="${gameState.secretMaxBound}" inputmode="numeric" placeholder="${gameState.secretMinBound} to ${gameState.secretMaxBound}">
           </div>
+        </div>
+        <div class="secret-log">
+          ${recent.length
+            ? recent.map((entry) => `<div class="result-line"><strong>${escapeHtml(entry.playerName)}</strong> guessed ${entry.guess}. Range snapped to <strong>${entry.minAfter} - ${entry.maxAfter}</strong>.</div>`).join('')
+            : '<div class="result-line">No one has embarrassed themselves yet. Beautiful.</div>'}
         </div>
       `;
       $('#gameActions').innerHTML = '<button class="primary" id="lockSecretGuessBtn" type="button">Lock guess</button>';
       $('#lockSecretGuessBtn').addEventListener('click', () => {
         const guess = Number($('#secretGuessInput').value || 0);
-        if (!Number.isInteger(guess) || guess < 1 || guess > gameState.secretMax) {
-          toast(`Guess from 1 to ${gameState.secretMax}.`);
+        if (!Number.isInteger(guess) || guess < gameState.secretMinBound || guess > gameState.secretMaxBound) {
+          toast(`Guess from ${gameState.secretMinBound} to ${gameState.secretMaxBound}.`);
           return;
         }
-        gameState.secretGuesses.push({ playerId: guesser.id, guess });
-        if (gameState.secretGuessIndex < gameState.secretGuessers.length - 1) {
-          gameState.secretGuessIndex += 1;
-          renderSecretGuessRound();
-        } else {
-          finishSecretNumber();
-        }
+        handleSecretGuess(guesser, guess);
       });
     }
 
-    function finishSecretNumber() {
-      const setter = players.find((player) => player.id === gameState.setterId);
-      const sorted = [...gameState.secretGuesses].sort((a, b) => {
-        const diffA = Math.abs(a.guess - gameState.secretNumber);
-        const diffB = Math.abs(b.guess - gameState.secretNumber);
-        if (diffA !== diffB) return diffA - diffB;
-        return a.guess - b.guess;
+    function handleSecretGuess(guesser, guess) {
+      const previousMin = gameState.secretMinBound;
+      const previousMax = gameState.secretMaxBound;
+      const diff = Math.abs(guess - gameState.secretNumber);
+      const beast = getSecretBeast(diff, previousMax - previousMin + 1);
+
+      if (guess < gameState.secretNumber) {
+        gameState.secretMinBound = Math.max(gameState.secretMinBound, guess + 1);
+      } else if (guess > gameState.secretNumber) {
+        gameState.secretMaxBound = Math.min(gameState.secretMaxBound, guess - 1);
+      }
+
+      gameState.secretGuesses.push({
+        playerId: guesser.id,
+        playerName: guesser.name,
+        guess,
+        diff,
+        beast: beast.name,
+        punishment: diff === 0 ? '' : getSecretPunishment(),
+        minAfter: gameState.secretMinBound,
+        maxAfter: gameState.secretMaxBound
       });
-      const bestDiff = Math.abs(sorted[0].guess - gameState.secretNumber);
-      const winners = sorted.filter((entry) => Math.abs(entry.guess - gameState.secretNumber) === bestDiff);
-      const exact = bestDiff === 0;
-      const winnerPoints = exact ? points.secretExact : points.secretClosest;
-      winners.forEach((winner) => addScore(winner.playerId, winnerPoints));
-      addScore(setter.id, points.secretSetterBonus);
-      renderResults(exact ? 'Exact hit' : 'Closest guess wins', [
-        `<strong>Setter:</strong> ${escapeHtml(setter.name)} +${points.secretSetterBonus}`,
+
+      renderSecretBeastReveal(guesser, guess, beast, previousMin, previousMax);
+    }
+
+    function renderSecretBeastReveal(guesser, guess, beast, previousMin, previousMax) {
+      const exact = beast.type === 'lion';
+      const latest = gameState.secretGuesses[gameState.secretGuesses.length - 1];
+      const emoji = getSecretEmoji(beast.type);
+      if (exact) playRoarSound();
+      $('#gameWorkspace').className = 'workspace secret-lair fullscreen';
+      $('#gameWorkspace').innerHTML = `
+        <div class="vault-scene" id="secretRevealScene" role="button" tabindex="0" aria-label="Tap to continue">
+          <div class="emoji-storm" aria-hidden="true">
+            ${Array.from({ length: 28 }, (_, index) => `<span class="emoji-drop" style="left:${2 + (index * 3.5)}%; animation-delay:${(-index * .11).toFixed(2)}s">${emoji}</span>`).join('')}
+          </div>
+          <div class="vault-door" aria-hidden="true"></div>
+          <div class="beast-pop">
+            <div class="label">${escapeHtml(guesser.name)} guessed ${guess}</div>
+            <div class="beast-name ${beast.type}">${beast.name}</div>
+            <p class="beast-copy">${escapeHtml(beast.line)} ${escapeHtml(beast.joke)}</p>
+            <div class="range-shout">
+              ${exact
+                ? `The vault cracked. ${escapeHtml(guesser.name)} found the number ${gameState.secretNumber}.`
+                : `Range tightened from ${previousMin}-${previousMax} to ${gameState.secretMinBound}-${gameState.secretMaxBound}. Everybody panic responsibly.`}
+            </div>
+            ${exact ? '' : `<div class="punishment-card">Mini punishment: ${escapeHtml(latest.punishment)}</div>`}
+            <div class="tap-continue">Tap anywhere to continue</div>
+          </div>
+        </div>
+      `;
+      $('#gameActions').innerHTML = '';
+      const continueSecret = () => {
+        clearSecretAutoAdvance();
+        if (exact) {
+          finishSecretNumber(guesser.id);
+          return;
+        }
+        gameState.secretGuessTurn = (gameState.secretGuessTurn + 1) % gameState.secretGuessOrder.length;
+        renderSecretGuessRound();
+      };
+      const reveal = $('#secretRevealScene');
+      reveal.addEventListener('click', continueSecret, { once: true });
+      reveal.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          continueSecret();
+        }
+      }, { once: true });
+    }
+
+    function finishSecretNumber(winnerId) {
+      clearSecretAutoAdvance();
+      const setter = players.find((player) => player.id === gameState.setterId);
+      const winner = players.find((player) => player.id === winnerId);
+      const attempts = gameState.secretGuesses.filter((entry) => entry.playerId === winnerId).length;
+      addScore(winner.id, gamePoints.secretNumber.exactWin);
+      addScore(setter.id, gamePoints.secretNumber.setterBonus);
+      renderResults('Lion unlocked the vault', [
+        `<strong>Setter:</strong> ${escapeHtml(setter.name)} +${gamePoints.secretNumber.setterBonus}`,
         `<strong>Secret number:</strong> ${gameState.secretNumber}`,
-        `<strong>Winner${winners.length > 1 ? 's' : ''}:</strong> ${winners.map((winner) => escapeHtml(players.find((player) => player.id === winner.playerId).name)).join(', ')} +${winnerPoints}`,
-        ...gameState.secretGuesses.map((entry) => `${escapeHtml(players.find((player) => player.id === entry.playerId).name)} guessed <strong>${entry.guess}</strong>`)
-      ]);
+        `<strong>Winner:</strong> ${escapeHtml(winner.name)} +${gamePoints.secretNumber.exactWin}`,
+        `<strong>Attempts by winner:</strong> ${attempts}`,
+        ...gameState.secretGuesses.slice(-8).map((entry) => `${escapeHtml(entry.playerName)} guessed <strong>${entry.guess}</strong>, got called <strong>${entry.beast}</strong>${entry.punishment ? `, and had to <strong>${escapeHtml(entry.punishment)}</strong>` : ''}`)
+      ], 'Next cursed vault', startSecretNumber);
     }
 
     function startNeverEver() {
-      gameState.neverPrompt = pick(neverHaveIEverPrompts);
-      renderNeverEverRound();
+      if (typeof gameState.neverVegMode !== 'boolean') gameState.neverVegMode = true;
+      gameState.neverPrompt = drawNeverHaveIEverPrompt();
+      gameState.neverPhrase = drawNeverPhrase();
+      gameState.neverHotSeatId = getNextNeverSeatId();
+      gameState.neverAnswer = null;
+      gameState.neverGroupVote = null;
+      renderNeverHotSeatIntro();
     }
 
-    function renderNeverEverRound() {
-      $('#gameWorkspace').className = 'workspace';
+    function renderNeverHotSeatIntro() {
+      const sinner = players.find((player) => player.id === gameState.neverHotSeatId);
+      $('#gameWorkspace').className = 'workspace never-lair';
+      $('#gameActions').className = 'actions never-actions';
       $('#gameWorkspace').innerHTML = `
-        <div class="screen-panel">
-          <h2>Never Have I Ever</h2>
-          <p class="hint">Tap everyone who <strong>has</strong> done this. Everyone else scores this round.</p>
+        <div class="never-stage">
+          <div class="label">Hot Seat</div>
+          <h2>${escapeHtml(sinner.name)}</h2>
+          <p>Hold the phone. Only you see the prompt. Everyone else becomes the jury.</p>
+          <div class="never-phrase">${escapeHtml(gameState.neverPhrase)}</div>
         </div>
-        <div class="secret-box">
-          <div>
-            <div class="label">Prompt</div>
-            <div class="big">${escapeHtml(gameState.neverPrompt)}</div>
-            <div class="sub">Be honest, then mark the players below.</div>
+        <div class="toggle-row">
+          <div class="toggle-copy">
+            <strong>${gameState.neverVegMode ? 'Veg Mode' : 'Non-Veg Mode'}</strong>
+            <span>${gameState.neverVegMode ? 'Family-safe prompts only.' : 'Friends-only prompts, including spicy ones.'}</span>
           </div>
+          <label class="mode-switch" aria-label="Toggle veg mode">
+            <input id="neverVegToggle" type="checkbox" ${gameState.neverVegMode ? 'checked' : ''}>
+            <span></span>
+          </label>
         </div>
-        <div class="vote-list">
-          ${players.map((player) => `
-            <button class="choice" type="button" data-player="${player.id}">
-              <span>${escapeHtml(player.name)}</span>
-              <span class="muted">Has done it</span>
-            </button>
-          `).join('')}
+        <div class="never-prompt-card">
+          <div>
+            <div class="label">Secret sin incoming</div>
+            <div class="big">Tap to draw your secret sin</div>
+            <div class="sub">Only ${escapeHtml(sinner.name)} should look at the screen. Everyone else, look away.</div>
+          </div>
         </div>
       `;
       $('#gameActions').innerHTML = `
-        <button class="primary" id="scoreNeverBtn" type="button">Score round</button>
-        <button class="ghost" id="newNeverPromptBtn" type="button">New prompt</button>
+        <button class="primary" id="drawNeverPromptBtn" type="button">Draw secret sin</button>
+        <button class="ghost" id="rerollNeverSeatBtn" type="button">Change hot seat</button>
       `;
-      gameState.neverSelected = new Set();
-      $('#gameWorkspace').querySelectorAll('[data-player]').forEach((button) => {
+      $('#neverVegToggle').addEventListener('change', (event) => {
+        gameState.neverVegMode = event.target.checked;
+        gameState.neverPrompt = drawNeverHaveIEverPrompt();
+        renderNeverHotSeatIntro();
+      });
+      $('#drawNeverPromptBtn').addEventListener('click', renderNeverSecretAnswer);
+      $('#rerollNeverSeatBtn').addEventListener('click', () => {
+        gameState.neverPhrase = drawNeverPhrase();
+        gameState.neverPrompt = drawNeverHaveIEverPrompt();
+        gameState.neverHotSeatId = getNextNeverSeatId();
+        renderNeverHotSeatIntro();
+      });
+    }
+
+    function renderNeverSecretAnswer() {
+      const sinner = players.find((player) => player.id === gameState.neverHotSeatId);
+      $('#gameWorkspace').className = 'workspace never-lair';
+      $('#gameActions').className = 'actions never-actions';
+      $('#gameWorkspace').innerHTML = `
+        <div class="never-stage">
+          <div class="label">Only ${escapeHtml(sinner.name)}</div>
+          <h2>Secret sin</h2>
+          <p>Lock the truth. The room will only see the prompt, not your answer.</p>
+          <div class="never-phrase">${escapeHtml(drawNeverPhrase())}</div>
+        </div>
+        <div class="never-prompt-card">
+          <div>
+            <div class="label">Prompt</div>
+            <div class="big">${escapeHtml(gameState.neverPrompt)}</div>
+            <div class="sub">Answer honestly. Your friends will dissect every expression later.</div>
+          </div>
+        </div>
+        <div class="verdict-grid">
+          <button class="verdict-button" type="button" data-answer="have">
+            <strong>I HAVE DONE THIS</strong>
+            <span>Yes. The file is open.</span>
+          </button>
+          <button class="verdict-button" type="button" data-answer="never">
+            <strong>I HAVE NEVER DONE THIS</strong>
+            <span>No. I am claiming innocence.</span>
+          </button>
+        </div>
+      `;
+      $('#gameActions').innerHTML = '<button class="ghost" id="backNeverIntroBtn" type="button">Back</button>';
+      $('#backNeverIntroBtn').addEventListener('click', renderNeverHotSeatIntro);
+      $('#gameWorkspace').querySelectorAll('[data-answer]').forEach((button) => {
         button.addEventListener('click', () => {
-          const id = button.dataset.player;
-          if (gameState.neverSelected.has(id)) {
-            gameState.neverSelected.delete(id);
-            button.classList.remove('selected');
+          gameState.neverAnswer = button.dataset.answer === 'have';
+          renderNeverPassPhone();
+        });
+      });
+    }
+
+    function renderNeverPassPhone() {
+      const sinner = players.find((player) => player.id === gameState.neverHotSeatId);
+      $('#gameWorkspace').className = 'workspace never-lair';
+      $('#gameActions').className = 'actions never-actions';
+      $('#gameWorkspace').innerHTML = `
+        <div class="never-stage">
+          <div class="label">Pass the phone</div>
+          <h2>Bring in the jury</h2>
+          <p>${escapeHtml(sinner.name)} has locked an answer. Now the group decides whether they are telling the truth.</p>
+          <div class="never-phrase">${escapeHtml(drawNeverPhrase())}</div>
+        </div>
+        <div class="never-prompt-card">
+          <div>
+            <div class="label">Instruction</div>
+            <div class="big">Pass the phone to the group</div>
+            <div class="sub">The prompt will be shown to the room. The answer stays hidden.</div>
+          </div>
+        </div>
+      `;
+      $('#gameActions').innerHTML = '<button class="primary" id="showJuryVoteBtn" type="button">Show prompt to the jury</button>';
+      $('#showJuryVoteBtn').addEventListener('click', renderNeverJuryVote);
+    }
+
+    function renderNeverJuryVote() {
+      const sinner = players.find((player) => player.id === gameState.neverHotSeatId);
+      $('#gameWorkspace').className = 'workspace never-lair';
+      $('#gameActions').className = 'actions never-actions';
+      $('#gameWorkspace').innerHTML = `
+        <div class="never-stage">
+          <div class="label">Judge and jury</div>
+          <h2>Decide ${escapeHtml(sinner.name)}'s fate</h2>
+          <p>The prompt is on screen. Read the face, remember the history, and lock a verdict.</p>
+          <div class="never-phrase">${escapeHtml(drawNeverPhrase())}</div>
+        </div>
+        <div class="never-prompt-card">
+          <div>
+            <div class="label">Prompt</div>
+            <div class="big">${escapeHtml(gameState.neverPrompt)}</div>
+            <div class="sub">What do you think? Guilty, or just acting nervous?</div>
+          </div>
+        </div>
+        <div class="verdict-grid">
+          <button class="verdict-button" type="button" data-vote="guilty">
+            <strong>Guilty (He did it)</strong>
+            <span>Yes. That face is not beating the allegations.</span>
+          </button>
+          <button class="verdict-button" type="button" data-vote="innocent">
+            <strong>Innocent (No shot)</strong>
+            <span>No. This one still looks clean.</span>
+          </button>
+        </div>
+      `;
+      $('#gameActions').innerHTML = '<button class="ghost" id="backNeverPassBtn" type="button">Back</button>';
+      $('#backNeverPassBtn').addEventListener('click', renderNeverPassPhone);
+      $('#gameWorkspace').querySelectorAll('[data-vote]').forEach((button) => {
+        button.addEventListener('click', () => {
+          gameState.neverGroupVote = button.dataset.vote;
+          if (gameState.neverGroupVote === 'guilty' && gameState.neverAnswer === false) {
+            renderNeverLiarChallenge();
           } else {
-            gameState.neverSelected.add(id);
-            button.classList.add('selected');
+            finishNeverEver();
           }
         });
       });
-      $('#newNeverPromptBtn').addEventListener('click', () => {
-        gameState.neverPrompt = pick(neverHaveIEverPrompts);
-        renderNeverEverRound();
+    }
+
+    function renderNeverLiarChallenge() {
+      const sinner = players.find((player) => player.id === gameState.neverHotSeatId);
+      $('#gameWorkspace').className = 'workspace never-lair';
+      $('#gameActions').className = 'actions never-actions';
+      $('#gameWorkspace').innerHTML = `
+        <div class="never-stage">
+          <div class="label">Liar challenge</div>
+          <h2>The room does not trust ${escapeHtml(sinner.name)}</h2>
+          <p>The app says they are clean. If the room thinks that answer is a lie, call it out now.</p>
+          <div class="never-phrase">${escapeHtml(drawNeverPhrase())}</div>
+        </div>
+        <div class="liar-grid">
+          <div class="liar-banner">Press "LIAR!" and the room decides whether they got caught. If the lie sticks, the penalty doubles.</div>
+          <button class="verdict-button" type="button" id="liarCaughtBtn">
+            <strong>LIAR! Pakda gaya</strong>
+            <span>The room says this answer is fake. Double humiliation.</span>
+          </button>
+          <button class="verdict-button" type="button" id="liarSafeBtn">
+            <strong>Let it slide</strong>
+            <span>Fine. For tonight, they walk free.</span>
+          </button>
+        </div>
+      `;
+      $('#gameActions').innerHTML = '<button class="ghost" id="backNeverVoteBtn" type="button">Back</button>';
+      $('#backNeverVoteBtn').addEventListener('click', renderNeverJuryVote);
+      $('#liarCaughtBtn').addEventListener('click', () => {
+        gameState.neverLiarCaught = true;
+        finishNeverEver();
       });
-      $('#scoreNeverBtn').addEventListener('click', finishNeverEver);
+      $('#liarSafeBtn').addEventListener('click', () => {
+        gameState.neverLiarCaught = false;
+        finishNeverEver();
+      });
     }
 
     function finishNeverEver() {
-      const hasDone = players.filter((player) => gameState.neverSelected.has(player.id));
-      const neverDone = players.filter((player) => !gameState.neverSelected.has(player.id));
-      if (!hasDone.length || !neverDone.length) {
-        players.forEach((player) => addScore(player.id, points.neverShared));
-        renderResults('Shared round', [
-          `<strong>Prompt:</strong> ${escapeHtml(gameState.neverPrompt)}`,
-          `Everyone gets <strong>${points.neverShared}</strong> points this time.`
-        ]);
+      const sinner = players.find((player) => player.id === gameState.neverHotSeatId);
+      const jury = players.filter((player) => player.id !== sinner.id);
+      const lines = [`<strong>Prompt:</strong> ${escapeHtml(gameState.neverPrompt)}`];
+
+      if (gameState.neverGroupVote === 'guilty' && gameState.neverAnswer === true) {
+        jury.forEach((player) => addScore(player.id, 100));
+        lines.push(`<strong>Verdict:</strong> BUSTED. ${escapeHtml(sinner.name)} was actually guilty.`);
+        lines.push(`<strong>Reward:</strong> Every jury member gets +100.`);
+        lines.push(`<strong>Punishment:</strong> ${escapeHtml(sinner.name)} gets a mini punishment. The room decides which one.`);
+        renderResults('Busted. Completely exposed.', lines, 'Next sinner', startNeverEver, 'never-results');
         return;
       }
-      neverDone.forEach((player) => addScore(player.id, points.neverSurvivor));
-      renderResults('Round scored', [
-        `<strong>Prompt:</strong> ${escapeHtml(gameState.neverPrompt)}`,
-        `<strong>Never done it:</strong> ${neverDone.map((player) => escapeHtml(player.name)).join(', ')} +${points.neverSurvivor}`,
-        `<strong>Has done it:</strong> ${hasDone.map((player) => escapeHtml(player.name)).join(', ')}`
-      ], 'Next prompt', () => startNeverEver());
+
+      if (gameState.neverGroupVote === 'guilty' && gameState.neverAnswer === false) {
+        if (gameState.neverLiarCaught) {
+          jury.forEach((player) => addScore(player.id, 200));
+          lines.push(`<strong>Verdict:</strong> The LIAR button was pressed, and the room ruled against ${escapeHtml(sinner.name)}.`);
+          lines.push(`<strong>Reward:</strong> Every jury member gets +200.`);
+          lines.push(`<strong>Punishment:</strong> Double insult. Double punishment. No appeal.`);
+          renderResults('Liar backfire. The room buried him.', lines, 'Next sinner', startNeverEver, 'never-results');
+          return;
+        }
+        lines.push('<strong>Verdict:</strong> Officially innocent. The suspicion was strong, but the proof was weak.');
+        lines.push('<strong>Reward:</strong> No points this round.');
+        renderResults('Safe... for now.', lines, 'Next sinner', startNeverEver, 'never-results');
+        return;
+      }
+
+      if (gameState.neverGroupVote === 'innocent' && gameState.neverAnswer === true) {
+        addScore(sinner.id, 150);
+        jury.forEach((player) => addScore(player.id, -50));
+        lines.push(`<strong>Verdict:</strong> PERFECT CRIME. ${escapeHtml(sinner.name)} played the whole room.`);
+        lines.push(`<strong>Reward:</strong> ${escapeHtml(sinner.name)} gets +150. Every jury member loses 50.`);
+        renderResults('Perfect crime. The room got played.', lines, 'Next sinner', startNeverEver, 'never-results');
+        return;
+      }
+
+      jury.forEach((player) => addScore(player.id, 50));
+      lines.push('<strong>Verdict:</strong> Clean getaway. The room read it correctly.');
+      lines.push('<strong>Reward:</strong> Every jury member gets +50.');
+      renderResults('Read correctly. No mercy needed.', lines, 'Next sinner', startNeverEver, 'never-results');
     }
 
     function startLetterLink() {
@@ -3052,10 +4312,10 @@
 
     function finishLetterLink(winnerId) {
       const winner = players.find((player) => player.id === winnerId);
-      addScore(winner.id, points.letterLinkWinner);
+      addScore(winner.id, gamePoints.letterLink.winner);
       renderResults('Letter Link winner', [
         `<strong>Letters:</strong> ${gameState.letterStart} ... ${gameState.letterEnd}`,
-        `<strong>Winner:</strong> ${escapeHtml(winner.name)} +${points.letterLinkWinner}`
+        `<strong>Winner:</strong> ${escapeHtml(winner.name)} +${gamePoints.letterLink.winner}`
       ], 'Next letters', startLetterLink);
     }
 
@@ -3237,22 +4497,22 @@
         `${escapeHtml(playerB.name)} solved in <strong>${bGuesses}</strong> guess${bGuesses === 1 ? '' : 'es'}`
       ];
 
-      addScore(playerA.id, points.duelSolve);
-      addScore(playerB.id, points.duelSolve);
+      addScore(playerA.id, gamePoints.upDownDuel.solve);
+      addScore(playerB.id, gamePoints.upDownDuel.solve);
 
       if (aGuesses < bGuesses) {
-        addScore(playerA.id, points.duelFirstSolve);
-        lines.push(`<strong>First solver:</strong> ${escapeHtml(playerA.name)} +${points.duelFirstSolve}`);
+        addScore(playerA.id, gamePoints.upDownDuel.firstSolve);
+        lines.push(`<strong>First solver:</strong> ${escapeHtml(playerA.name)} +${gamePoints.upDownDuel.firstSolve}`);
       } else if (bGuesses < aGuesses) {
-        addScore(playerB.id, points.duelFirstSolve);
-        lines.push(`<strong>First solver:</strong> ${escapeHtml(playerB.name)} +${points.duelFirstSolve}`);
+        addScore(playerB.id, gamePoints.upDownDuel.firstSolve);
+        lines.push(`<strong>First solver:</strong> ${escapeHtml(playerB.name)} +${gamePoints.upDownDuel.firstSolve}`);
       } else {
-        addScore(playerA.id, points.duelFirstSolve);
-        addScore(playerB.id, points.duelFirstSolve);
-        lines.push(`<strong>Tie:</strong> Both players solved in the same number of guesses. Both get +${points.duelFirstSolve}`);
+        addScore(playerA.id, gamePoints.upDownDuel.firstSolve);
+        addScore(playerB.id, gamePoints.upDownDuel.firstSolve);
+        lines.push(`<strong>Tie:</strong> Both players solved in the same number of guesses. Both get +${gamePoints.upDownDuel.firstSolve}`);
       }
 
-      lines.push(`Both players get <strong>${points.duelSolve}</strong> for cracking the other number.`);
+      lines.push(`Both players get <strong>${gamePoints.upDownDuel.solve}</strong> for cracking the other number.`);
       renderResults('Up Down Duel complete', lines, 'Play duel again', startUpDownDuel);
     }
 
@@ -3324,11 +4584,11 @@
       stopTimer();
       gameState.exploded = true;
       const loser = players[gameState.holderIndex];
-      players.filter((player) => player.id !== loser.id).forEach((player) => addScore(player.id, points.bombSurvive));
+      players.filter((player) => player.id !== loser.id).forEach((player) => addScore(player.id, gamePoints.bomb.survive));
       renderResults('Boom', [
         `<strong>${escapeHtml(loser.name)}</strong> had the phone when the bomb exploded.`,
         `<strong>Category:</strong> ${escapeHtml(gameState.category)}`,
-        `Everyone else gets ${points.bombSurvive} points.`
+        `Everyone else gets ${gamePoints.bomb.survive} points.`
       ]);
     }
 
@@ -3344,8 +4604,10 @@
 
     function goHome() {
       stopTimer();
+      clearSecretAutoAdvance();
       activeGame = null;
       gameState = {};
+      $('#gameActions').className = 'actions';
       switchView('home');
     }
 
