@@ -1994,8 +1994,21 @@
           </g>
         </svg>
         <div class="hero-copy">
-          <h2>One phone. Five table games.</h2>
-          <p>Add players once, then run hidden-role rounds, blind votes, timers, and refresh-proof scoring without the internet.</p>
+          <h2 id="heroTitle">One phone. Five table games.</h2>
+          <p id="heroDesc">Add players once, then run hidden-role rounds, blind votes, timers, and refresh-proof scoring without the internet.</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="toggle-row">
+          <div class="toggle-copy">
+            <strong id="languageLabel">Language</strong>
+            <span id="languageCopy">Switch the full app between English and Hinglish.</span>
+          </div>
+          <label class="mode-switch" aria-label="Toggle language">
+            <input id="languageToggle" type="checkbox">
+            <span></span>
+          </label>
         </div>
       </div>
 
@@ -2034,8 +2047,8 @@
       <div class="section">
         <div class="section-title">
           <div>
-            <h2>Players</h2>
-            <p>Saved after every change.</p>
+            <h2 id="playersTitle">Players</h2>
+            <p id="playersDesc">Saved after every change.</p>
           </div>
           <button class="ghost small" id="resetScoresBtn" type="button">Reset scores</button>
         </div>
@@ -2049,8 +2062,8 @@
       <div class="section">
         <div class="section-title">
           <div>
-            <h2>Games</h2>
-            <p>Pick a round and pass the phone.</p>
+            <h2 id="gamesTitle">Games</h2>
+            <p id="gamesDesc">Pick a round and pass the phone.</p>
           </div>
         </div>
         <div class="game-grid" id="gameGrid"></div>
@@ -2068,6 +2081,161 @@
 
   <script>
     const STORAGE_KEY = 'offlineArcade.players.v1';
+    const LANGUAGE_KEY = 'offlineArcade.language.v1';
+    let uiLanguage = 'english';
+
+    const uiText = {
+      english: {
+        topStatusEmpty: 'Pass the phone. Keep the secrets.',
+        topStatusReady: ({ count }) => `${count} player${count === 1 ? '' : 's'} ready. Scores stay on this device.`,
+        heroTitle: 'One phone. Five table games.',
+        heroDesc: 'Add players once, then run hidden-role rounds, blind votes, timers, and refresh-proof scoring without the internet.',
+        languageLabel: 'Language',
+        languageCopy: 'Switch the full app between English and Hinglish.',
+        home: 'Home',
+        playersTitle: 'Players',
+        playersDesc: 'Saved after every change.',
+        resetScores: 'Reset scores',
+        playerPlaceholder: 'Player name',
+        add: 'Add',
+        gamesTitle: 'Games',
+        gamesDesc: 'Pick a round and pass the phone.',
+        rename: 'Rename',
+        remove: 'Remove',
+        backToGames: 'Back to games',
+        addPlayersHint: 'Add at least two players to begin. Three or four unlock the hidden-role games.',
+        startRound: 'Start round',
+        nextRound: 'Next round',
+        playAgain: 'Play again',
+        modeVeg: 'Veg Mode',
+        modeNonVeg: 'Non-Veg Mode',
+        modeVegCopy: 'Family-safe prompts and punishments.',
+        modeNonVegCopy: 'Friends-mode chaos with sharper banter.',
+        scoresSaved: 'Scores saved. Pass the phone for the next round.',
+        noWinner: 'No winner this round',
+        needLabel: 'Need',
+        gameNeeds: ({ need }) => `This game needs ${need} players.`,
+        enterPlayerName: 'Enter a player name.',
+        scoresReset: 'Scores reset.'
+      },
+      hinglish: {
+        topStatusEmpty: 'Phone pass karo. Raaz bachake rakho.',
+        topStatusReady: ({ count }) => `${count} player${count === 1 ? '' : 's'} ready hain. Scores isi device par save rahenge.`,
+        heroTitle: 'Ek phone. Paanch zabardast games.',
+        heroDesc: 'Ek baar players add karo, phir bina internet ke hidden-role rounds, blind votes, timers aur saved scoring chalao.',
+        languageLabel: 'Bhasha',
+        languageCopy: 'Puri app ko English aur Hinglish ke beech switch karo.',
+        home: 'Home',
+        playersTitle: 'Players',
+        playersDesc: 'Har change ke baad auto save.',
+        resetScores: 'Scores reset karo',
+        playerPlaceholder: 'Player ka naam',
+        add: 'Add karo',
+        gamesTitle: 'Games',
+        gamesDesc: 'Round chuno aur phone pass karo.',
+        rename: 'Naam badlo',
+        remove: 'Hatao',
+        backToGames: 'Games par wapas',
+        addPlayersHint: 'Shuru karne ke liye kam se kam do players add karo. Teen ya chaar players se hidden-role games khulte hain.',
+        startRound: 'Round chalu karo',
+        nextRound: 'Agla round',
+        playAgain: 'Phir se khelo',
+        modeVeg: 'Veg Mode',
+        modeNonVeg: 'Non-Veg Mode',
+        modeVegCopy: 'Family-safe prompts aur punishments.',
+        modeNonVegCopy: 'Doston wali chaos mode with sharper banter.',
+        scoresSaved: 'Scores save ho gaye. Agle round ke liye phone pass karo.',
+        noWinner: 'Is round ka koi winner nahi',
+        needLabel: 'Chahiye',
+        gameNeeds: ({ need }) => `Is game ke liye ${need} players chahiye.`,
+        enterPlayerName: 'Player ka naam likho.',
+        scoresReset: 'Scores reset ho gaye.'
+      }
+    };
+
+    const looseText = {
+      hinglish: {
+        'Raja Mantri Chor Sipahi': 'Raja Mantri Chor Sipahi',
+        'Four roles. Mantri hunts Chor.': 'Chaar roles. Mantri ko Chor pakadna hai.',
+        'Imposter': 'Imposter',
+        'Everyone gets a place. One person gets a clue.': 'Sabko place milta hai. Ek bande ko sirf clue milta hai.',
+        'Pass The Bomb': 'Pass The Bomb',
+        'Say a word, pass fast, survive the timer.': 'Word bolo, jaldi pass karo, timer se bachke raho.',
+        'Chameleon': 'Chameleon',
+        'Everyone knows the word except one player.': 'Ek player ko chhodkar sabko word pata hota hai.',
+        'Two Truths & A Lie': 'Two Truths & A Lie',
+        'One writer. Three claims. Everyone votes.': 'Ek writer. Teen statements. Sab vote karte hain.',
+        'Secret Number': 'Secret Number',
+        'One player locks a vault number. Everyone survives the beast roast.': 'Ek player vault number lock karta hai. Baaki sab beast roast se bachne ki koshish karte hain.',
+        'Never Have I Ever': 'Never Have I Ever',
+        'Draw a prompt and mark who has done it.': 'Prompt kholo aur mark karo kisne kiya hai.',
+        'Letter Link': 'Letter Link',
+        'Find a word that starts and ends with the given letters.': 'Aisa word dhoondo jo diye gaye letters se start aur end ho.',
+        'Up Down Duel': 'Up Down Duel',
+        'Choose two players. Hide numbers and guess with up or down hints.': 'Do players chuno. Numbers chhupao aur up/down hints se guess karo.',
+      'Round setup': 'Round setup',
+      'Back to games': 'Games par wapas',
+      'Scores saved. Pass the phone for the next round.': 'Scores save ho gaye. Agle round ke liye phone pass karo.',
+      'No winner this round': 'Is round ka koi winner nahi',
+      'Play again': 'Phir se khelo',
+      'Next round': 'Agla round',
+      'Royal bluff': 'Royal bluff',
+      'A fast hidden-role round with one guess, one thief, and a lot of fake confidence.': 'Ek fast hidden-role round jisme ek guess, ek chor aur kaafi fake confidence hota hai.',
+      'Short, tense, and perfect for calling out bad poker faces.': 'Short, tense aur bakwaas poker face pakadne ke liye perfect.',
+      'Veg mode keeps it playful. Non-veg mode sharpens the punishment banter at the reveal.': 'Veg mode halka rakhta hai. Non-veg mode reveal par punishment banter ko aur tez karta hai.',
+      'Sneaky talk': 'Sneaky talk',
+      'One player is bluffing. Everyone else knows the place and has to talk without saying too much.': 'Ek player bluff kar raha hota hai. Baaki sab place jaante hain aur zyada bole bina baat ghumani hoti hai.',
+      'The clues are short. The suspicion is loud.': 'Clues chhote hain. Shak bahut loud hai.',
+      'Non-veg mode adds sharper locations and harsher punishments for the losing side.': 'Non-veg mode extra sharp locations aur losing side ke liye tougher punishments laata hai.',
+      'Blend or burn': 'Blend ya burn',
+      'Everybody knows the word except one player, so every clue becomes a tiny trap.': 'Ek player ko chhodkar sabko word pata hota hai, isliye har clue ek chhota trap ban jata hai.',
+      'Soft clues. Sharp suspicion.': 'Clues soft, suspicion sharp.',
+      'Party mode unlocks extra social categories and spicier punishments.': 'Party mode extra social categories aur zyada spicy punishments kholta hai.',
+      'Story trap': 'Story trap',
+      'One player writes the set. Everyone else privately hunts the fake story.': 'Ek player set likhta hai. Baaki sab chupke se fake story dhoondte hain.',
+      'The better the acting, the louder the reveal.': 'Acting jitni better, reveal utna loud.',
+      'Party mode keeps the same structure but gives loser punishments a little extra sting.': 'Party mode structure wahi rakhta hai, bas loser punishments mein extra sting daalta hai.',
+      'Word sprint': 'Word sprint',
+      'A quick thinking round where the room judges both speed and creativity.': 'Yeh quick-thinking round hai jahan room speed aur creativity dono judge karta hai.',
+      'Simple letters, surprisingly loud arguments.': 'Simple letters, lekin arguments surprisingly loud.',
+      'Party mode adds cheekier winner energy and sharper punishment copy.': 'Party mode winner vibe ko cheeky aur punishments ko sharper banata hai.',
+      'Mind duel': 'Mind duel',
+      'Two players hide numbers, then race to decode each other with only up and down clues.': 'Do players numbers chhupate hain, phir sirf up/down clues se ek doosre ko crack karte hain.',
+      'Cleaner turns, tighter tension.': 'Turns cleaner, tension tighter.',
+      'Party mode keeps the duel structure but makes the loser punishments funnier.': 'Party mode duel ko wahi rakhta hai, bas loser punishments ko aur funny banata hai.',
+      'Hot potato': 'Hot potato',
+      'Say a word, keep the pace up, and pray the hidden timer hates someone else.': 'Word bolo, pace fast rakho, aur dua karo hidden timer kisi aur se nafrat kare.',
+      'Faster, meaner, and much easier to read.': 'Zyada fast, thoda mean, aur padhne mein kaafi easy.',
+      'Party mode unlocks messy social categories and louder punishments.': 'Party mode messy social categories aur louder punishments kholta hai.',
+      'Mantri found Chor': 'Mantri ne Chor pakad liya',
+      'Chor escaped': 'Chor bach nikla',
+      'Imposter caught': 'Imposter pakda gaya',
+      'Imposter survived': 'Imposter bach gaya',
+      'Chameleon caught': 'Chameleon pakda gaya',
+      'Chameleon blended in': 'Chameleon blend ho gaya',
+      'The lie is out': 'Jhooth saamne aa gaya',
+      'Busted. Completely exposed.': 'Busted. Poora expose ho gaya.',
+      'Liar backfire. The room buried him.': 'Liar backfire. Room ne dhool chata di.',
+      'Safe... for now.': 'Abhi ke liye safe.',
+      'Perfect crime. The room got played.': 'Perfect crime. Room ko bewakoof bana diya gaya.',
+      'Read correctly. No mercy needed.': 'Sahi pakda gaya. Mercy ki zarurat nahi.',
+      'Letter Link winner': 'Letter Link winner',
+      'Up Down Duel complete': 'Up Down Duel khatam',
+      'Boom': 'Boom'
+      }
+    };
+
+    function tr(key, params = {}) {
+      const source = uiText[uiLanguage] || uiText.english;
+      const value = source[key];
+      if (typeof value === 'function') return value(params);
+      return value ?? key;
+    }
+
+    function tt(text) {
+      if (uiLanguage !== 'hinglish') return text;
+      return looseText.hinglish[text] || text;
+    }
 
     const gameCatalog = [
       {
@@ -3329,16 +3497,48 @@
       }
     }
 
+    function loadLanguage() {
+      const saved = localStorage.getItem(LANGUAGE_KEY);
+      uiLanguage = saved === 'hinglish' ? 'hinglish' : 'english';
+    }
+
+    function saveLanguage() {
+      localStorage.setItem(LANGUAGE_KEY, uiLanguage);
+    }
+
+    function applyLanguage() {
+      $('#topStatus').textContent = players.length
+        ? tr('topStatusReady', { count: players.length })
+        : tr('topStatusEmpty');
+      $('#heroTitle').textContent = tr('heroTitle');
+      $('#heroDesc').textContent = tr('heroDesc');
+      $('#languageLabel').textContent = tr('languageLabel');
+      $('#languageCopy').textContent = tr('languageCopy');
+      $('#homeBtn').textContent = tr('home');
+      $('#playersTitle').textContent = tr('playersTitle');
+      $('#playersDesc').textContent = tr('playersDesc');
+      $('#resetScoresBtn').textContent = tr('resetScores');
+      $('#playerNameInput').placeholder = tr('playerPlaceholder');
+      $('#addPlayerBtn').textContent = tr('add');
+      $('#gamesTitle').textContent = tr('gamesTitle');
+      $('#gamesDesc').textContent = tr('gamesDesc');
+      const languageToggle = $('#languageToggle');
+      if (languageToggle) languageToggle.checked = uiLanguage === 'hinglish';
+      renderPlayers();
+      renderGames();
+      if (!views.home.classList.contains('hidden')) updateTopStatus();
+    }
+
     function updateTopStatus() {
       const count = players.length;
       $('#topStatus').textContent = count
-        ? `${count} player${count === 1 ? '' : 's'} ready. Scores stay on this device.`
-        : 'Pass the phone. Keep the secrets.';
+        ? tr('topStatusReady', { count })
+        : tr('topStatusEmpty');
     }
 
     function toast(message) {
       const node = $('#toast');
-      node.textContent = message;
+      node.textContent = tt(message);
       node.classList.add('show');
       clearTimeout(toastId);
       toastId = setTimeout(() => node.classList.remove('show'), 2200);
@@ -3386,8 +3586,8 @@
       return `
         <div class="toggle-row">
           <div class="toggle-copy">
-            <strong>${isPartyMode() ? 'Non-Veg Mode' : 'Veg Mode'}</strong>
-            <span>${isPartyMode() ? partyCopy : vegCopy}</span>
+            <strong>${isPartyMode() ? tr('modeNonVeg') : tr('modeVeg')}</strong>
+            <span>${tt(isPartyMode() ? partyCopy : vegCopy)}</span>
           </div>
           <label class="mode-switch" aria-label="Toggle party mode">
             <input id="gameModeToggle" type="checkbox" ${isPartyMode() ? 'checked' : ''}>
@@ -3427,27 +3627,27 @@
 
     function renderGameIntro(config) {
       setGameTheme(config.gameId);
-      updateGameStatus(config.title);
+      updateGameStatus(tt(config.title));
       $('#gameWorkspace').className = 'workspace';
       $('#gameActions').className = 'actions';
       $('#gameWorkspace').innerHTML = `
         <div class="screen-panel">
-          <div class="label">${escapeHtml(config.kicker || 'Round setup')}</div>
-          <h2>${escapeHtml(config.title)}</h2>
-          <p class="hint">${escapeHtml(config.hint)}</p>
+          <div class="label">${escapeHtml(tt(config.kicker || 'Round setup'))}</div>
+          <h2>${escapeHtml(tt(config.title))}</h2>
+          <p class="hint">${escapeHtml(tt(config.hint))}</p>
         </div>
         <div class="game-art-card">
           <div>
             <div class="game-art-emoji">${config.emoji.map((item) => `<span>${item}</span>`).join('')}</div>
-            <strong>${escapeHtml(config.tagline)}</strong>
-            <p class="hint">${escapeHtml(config.detail)}</p>
+            <strong>${escapeHtml(tt(config.tagline))}</strong>
+            <p class="hint">${escapeHtml(tt(config.detail))}</p>
           </div>
         </div>
         ${modeToggleMarkup(config.vegCopy, config.partyCopy)}
       `;
       $('#gameActions').innerHTML = `
-        <button class="primary" id="startRoundBtn" type="button">${escapeHtml(config.startLabel || 'Start round')}</button>
-        <button class="ghost" id="backToGamesBtn" type="button">Back to games</button>
+        <button class="primary" id="startRoundBtn" type="button">${escapeHtml(tt(config.startLabel || tr('startRound')))}</button>
+        <button class="ghost" id="backToGamesBtn" type="button">${escapeHtml(tr('backToGames'))}</button>
       `;
       bindModeToggle(() => renderGameIntro(config));
       $('#startRoundBtn').addEventListener('click', config.onStart);
@@ -3620,7 +3820,7 @@
     function renderPlayers() {
       const list = $('#playerList');
       if (!players.length) {
-        list.innerHTML = '<div class="result-line">Add at least two players to begin. Three or four unlock the hidden-role games.</div>';
+        list.innerHTML = `<div class="result-line">${escapeHtml(tr('addPlayersHint'))}</div>`;
         return;
       }
 
@@ -3630,8 +3830,8 @@
           <div class="player-name">${escapeHtml(player.name)}</div>
           <div class="score">${player.score.toLocaleString()} pts</div>
           <div class="row-actions">
-            <button class="ghost small" type="button" data-action="rename" data-id="${player.id}">Rename</button>
-            <button class="ghost small" type="button" data-action="remove" data-id="${player.id}">Remove</button>
+            <button class="ghost small" type="button" data-action="rename" data-id="${player.id}">${escapeHtml(tr('rename'))}</button>
+            <button class="ghost small" type="button" data-action="remove" data-id="${player.id}">${escapeHtml(tr('remove'))}</button>
           </div>
         </div>
       `).join('');
@@ -3681,8 +3881,8 @@
           <button class="game-tile" type="button" data-game="${game.id}" ${enough ? '' : 'disabled'}>
             <span class="tile-art">${artSvg(game.art)}</span>
             <span>
-              <h3>${escapeHtml(game.title)}</h3>
-              <p>${escapeHtml(game.summary)} ${enough ? '' : `Need ${need}.`}</p>
+              <h3>${escapeHtml(tt(game.title))}</h3>
+              <p>${escapeHtml(tt(game.summary))} ${enough ? '' : `${tr('needLabel')} ${need}.`}</p>
             </span>
           </button>
         `;
@@ -3695,9 +3895,9 @@
 
     function updateGameStatus(title) {
       $('#gameStatus').innerHTML = [
-        `<span class="chip strong">${escapeHtml(title)}</span>`,
+        `<span class="chip strong">${escapeHtml(tt(title))}</span>`,
         `<span class="chip">${escapeHtml(players.map((player) => player.name).join(' / '))}</span>`,
-        `<span class="chip">${isPartyMode() ? 'Non-Veg Mode' : 'Veg Mode'}</span>`
+        `<span class="chip">${isPartyMode() ? tr('modeNonVeg') : tr('modeVeg')}</span>`
       ].join('');
     }
 
@@ -3705,8 +3905,8 @@
       updateGameStatus(title);
       $('#gameWorkspace').innerHTML = `
         <div class="screen-panel">
-          <h2>${escapeHtml(title)}</h2>
-          <p class="hint">${escapeHtml(hint)}</p>
+          <h2>${escapeHtml(tt(title))}</h2>
+          <p class="hint">${escapeHtml(tt(hint))}</p>
         </div>
       `;
       $('#gameActions').innerHTML = actions.join('');
@@ -3716,7 +3916,7 @@
       const game = gameCatalog.find((item) => item.id === gameId);
       if (!game) return;
       if (players.length < game.min || players.length > game.max) {
-        toast(`This game needs ${game.max === game.min ? game.min : `${game.min}+`} players.`);
+        toast(tr('gameNeeds', { need: game.max === game.min ? game.min : `${game.min}+` }));
         return;
       }
       stopTimer();
@@ -3916,8 +4116,8 @@
       $('#gameActions').className = themeClass === 'never-results' ? 'actions never-actions' : 'actions';
       $('#gameWorkspace').innerHTML = `
         <div class="round-summary">
-          <h2>${escapeHtml(title)}</h2>
-          <p>Scores saved. Pass the phone for the next round.</p>
+          <h2>${escapeHtml(tt(title))}</h2>
+          <p>${escapeHtml(tr('scoresSaved'))}</p>
         </div>
         <div class="scoreboard-grid">
           ${rankedPlayers.map((player, index) => `
@@ -3933,8 +4133,8 @@
         </div>
       `;
       $('#gameActions').innerHTML = `
-        <button class="primary" id="playAgainBtn" type="button">${escapeHtml(primaryLabel)}</button>
-        <button class="ghost" id="backToHomeBtn" type="button">Back to games</button>
+        <button class="primary" id="playAgainBtn" type="button">${escapeHtml(tt(primaryLabel || tr('playAgain')))}</button>
+        <button class="ghost" id="backToHomeBtn" type="button">${escapeHtml(tr('backToGames'))}</button>
       `;
       $('#playAgainBtn').addEventListener('click', playAgain);
       $('#backToHomeBtn').addEventListener('click', goHome);
@@ -5150,7 +5350,7 @@
       const input = $('#playerNameInput');
       const name = input.value.trim();
       if (!name) {
-        toast('Enter a player name.');
+        toast(tr('enterPlayerName'));
         return;
       }
       players.push({ id: makeId(), name: name.slice(0, 24), score: 0 });
@@ -5165,17 +5365,22 @@
     $('#resetScoresBtn').addEventListener('click', () => {
       players = players.map((player) => ({ ...player, score: 0 }));
       savePlayers();
-      toast('Scores reset.');
+      toast(tr('scoresReset'));
+    });
+
+    $('#languageToggle').addEventListener('change', (event) => {
+      uiLanguage = event.target.checked ? 'hinglish' : 'english';
+      saveLanguage();
+      applyLanguage();
     });
 
     $('#homeBtn').addEventListener('click', goHome);
 
     window.addEventListener('beforeunload', stopTimer);
 
+    loadLanguage();
     loadPlayers();
-    renderPlayers();
-    renderGames();
-    updateTopStatus();
+    applyLanguage();
   </script>
 </body>
 </html>
