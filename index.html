@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -630,6 +629,224 @@
     .chip.strong {
       color: var(--text);
       border-color: rgba(232, 77, 91, .42);
+    }
+
+    #gameView[data-theme] {
+      --game-bg-a: rgba(255, 255, 255, .96);
+      --game-bg-b: rgba(244, 248, 255, .98);
+      --game-line: rgba(35, 36, 51, .12);
+      --game-accent: #dc5a70;
+      --game-accent-soft: rgba(220, 90, 112, .18);
+      --game-text: #232433;
+      --game-muted: #686c78;
+      --game-button: #dc5a70;
+      --game-button-2: #2f85a8;
+      --game-glow: rgba(47, 133, 168, .16);
+    }
+
+    #gameView[data-theme] .status-strip .chip,
+    #gameView[data-theme] .screen-panel,
+    #gameView[data-theme] .choice,
+    #gameView[data-theme] .statement,
+    #gameView[data-theme] .result-line,
+    #gameView[data-theme] .timer-face,
+    #gameView[data-theme] .secret-box,
+    #gameView[data-theme] .range-box,
+    #gameView[data-theme] .score-card,
+    #gameView[data-theme] .round-summary,
+    #gameView[data-theme] .result-pill,
+    #gameView[data-theme] .toggle-row,
+    #gameView[data-theme] .bomb-topic {
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, .18), rgba(255, 255, 255, .02)),
+        linear-gradient(180deg, var(--game-bg-a), var(--game-bg-b));
+      border-color: var(--game-line);
+      color: var(--game-text);
+      box-shadow: 0 18px 44px var(--game-glow);
+    }
+
+    #gameView[data-theme] .screen-panel::before,
+    #gameView[data-theme] .timer-face::before,
+    #gameView[data-theme] .round-summary::after {
+      background: var(--game-accent-soft);
+    }
+
+    #gameView[data-theme] .hint,
+    #gameView[data-theme] .sub,
+    #gameView[data-theme] .muted,
+    #gameView[data-theme] .chip,
+    #gameView[data-theme] .round-summary p,
+    #gameView[data-theme] .result-pill {
+      color: var(--game-muted);
+    }
+
+    #gameView[data-theme] .label,
+    #gameView[data-theme] .score-card span:last-child,
+    #gameView[data-theme] .result-line strong,
+    #gameView[data-theme] .result-pill strong {
+      color: var(--game-accent);
+    }
+
+    #gameView[data-theme] .primary {
+      background: var(--game-button);
+      box-shadow: 0 12px 26px rgba(35, 36, 51, .16);
+    }
+
+    #gameView[data-theme] .warn {
+      background: var(--game-button-2);
+      color: #ffffff;
+      box-shadow: 0 12px 26px rgba(35, 36, 51, .16);
+    }
+
+    #gameView[data-theme] .ghost {
+      background: rgba(255, 255, 255, .82);
+      border-color: var(--game-line);
+    }
+
+    #gameView[data-theme="royal"] {
+      --game-bg-a: rgba(255, 250, 232, .98);
+      --game-bg-b: rgba(255, 242, 204, .98);
+      --game-line: rgba(175, 124, 28, .24);
+      --game-accent: #b5740d;
+      --game-accent-soft: rgba(242, 189, 53, .24);
+      --game-text: #3d2b16;
+      --game-muted: #80654a;
+      --game-button: #d68914;
+      --game-button-2: #8d3f87;
+      --game-glow: rgba(214, 137, 20, .18);
+    }
+
+    #gameView[data-theme="mystery"] {
+      --game-bg-a: rgba(233, 247, 252, .98);
+      --game-bg-b: rgba(221, 242, 248, .98);
+      --game-line: rgba(46, 118, 149, .2);
+      --game-accent: #1b6f90;
+      --game-accent-soft: rgba(49, 164, 147, .22);
+      --game-text: #163440;
+      --game-muted: #52707b;
+      --game-button: #2f85a8;
+      --game-button-2: #31a493;
+      --game-glow: rgba(47, 133, 168, .17);
+    }
+
+    #gameView[data-theme="chaos"] {
+      --game-bg-a: rgba(255, 243, 222, .98);
+      --game-bg-b: rgba(255, 231, 186, .98);
+      --game-line: rgba(217, 99, 62, .22);
+      --game-accent: #d4552f;
+      --game-accent-soft: rgba(240, 189, 78, .24);
+      --game-text: #46271c;
+      --game-muted: #7f5e55;
+      --game-button: #e16b3d;
+      --game-button-2: #f0bd4e;
+      --game-glow: rgba(225, 107, 61, .18);
+    }
+
+    #gameView[data-theme="jungle"] {
+      --game-bg-a: rgba(235, 249, 235, .98);
+      --game-bg-b: rgba(222, 244, 224, .98);
+      --game-line: rgba(60, 143, 93, .2);
+      --game-accent: #2d8a58;
+      --game-accent-soft: rgba(49, 164, 147, .22);
+      --game-text: #183d2a;
+      --game-muted: #577362;
+      --game-button: #31a493;
+      --game-button-2: #79c267;
+      --game-glow: rgba(49, 164, 147, .16);
+    }
+
+    #gameView[data-theme="confession"] {
+      --game-bg-a: rgba(255, 238, 245, .98);
+      --game-bg-b: rgba(255, 229, 240, .98);
+      --game-line: rgba(203, 95, 128, .22);
+      --game-accent: #c34f76;
+      --game-accent-soft: rgba(220, 90, 112, .24);
+      --game-text: #472335;
+      --game-muted: #7a5b69;
+      --game-button: #dc5a70;
+      --game-button-2: #7a58c1;
+      --game-glow: rgba(220, 90, 112, .17);
+    }
+
+    #gameView[data-theme="vault"] {
+      --game-bg-a: rgba(247, 241, 255, .98);
+      --game-bg-b: rgba(236, 229, 248, .98);
+      --game-line: rgba(118, 94, 165, .2);
+      --game-accent: #7754b2;
+      --game-accent-soft: rgba(119, 84, 178, .2);
+      --game-text: #312547;
+      --game-muted: #6a5d84;
+      --game-button: #8462bd;
+      --game-button-2: #f0a84f;
+      --game-glow: rgba(132, 98, 189, .18);
+    }
+
+    #gameView[data-theme="letters"] {
+      --game-bg-a: rgba(240, 248, 255, .98);
+      --game-bg-b: rgba(228, 244, 255, .98);
+      --game-line: rgba(68, 133, 210, .22);
+      --game-accent: #327ad7;
+      --game-accent-soft: rgba(84, 130, 255, .18);
+      --game-text: #18335e;
+      --game-muted: #5a708d;
+      --game-button: #4b89ff;
+      --game-button-2: #ff9f4d;
+      --game-glow: rgba(75, 137, 255, .16);
+    }
+
+    #gameView[data-theme="duel"] {
+      --game-bg-a: rgba(238, 247, 255, .98);
+      --game-bg-b: rgba(225, 239, 255, .98);
+      --game-line: rgba(77, 115, 196, .22);
+      --game-accent: #4266c8;
+      --game-accent-soft: rgba(66, 102, 200, .18);
+      --game-text: #20325f;
+      --game-muted: #60708f;
+      --game-button: #4266c8;
+      --game-button-2: #dc5a70;
+      --game-glow: rgba(66, 102, 200, .16);
+    }
+
+    .game-art-card {
+      min-height: 150px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      border-radius: var(--radius);
+      padding: 18px;
+      border: 1px solid var(--line);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, .44), rgba(255, 255, 255, 0) 24%),
+        linear-gradient(180deg, rgba(255, 255, 255, .98), rgba(244, 248, 255, .98));
+      overflow: hidden;
+      position: relative;
+      animation: popIn .24s ease both;
+    }
+
+    .game-art-card::after {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      right: -54px;
+      bottom: -70px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .22);
+    }
+
+    .game-art-emoji {
+      font-size: clamp(2.6rem, 12vw, 4.8rem);
+      line-height: 1;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .game-art-card strong {
+      display: block;
+      margin-top: 10px;
+      font-size: 1.05rem;
     }
 
     .workspace {
@@ -1283,20 +1500,21 @@
     .secret-lair .statement,
     .secret-lair .choice {
       background:
-        linear-gradient(135deg, rgba(132, 92, 163, .22), transparent 50%),
-        linear-gradient(180deg, rgba(241, 233, 247, .94), rgba(255, 255, 255, .99));
-      border-color: rgba(132, 92, 163, .3);
+        linear-gradient(135deg, rgba(132, 92, 163, .14), transparent 50%),
+        linear-gradient(180deg, rgba(248, 243, 253, .96), rgba(255, 255, 255, .99));
+      border-color: rgba(132, 92, 163, .18);
     }
 
     .secret-banner {
-      border: 1px solid rgba(132, 92, 163, .34);
+      border: 1px solid rgba(132, 92, 163, .22);
       border-radius: var(--radius);
       background:
-        linear-gradient(135deg, rgba(72, 61, 100, .94), rgba(125, 83, 122, .96)),
+        radial-gradient(circle at 18% 10%, rgba(255, 255, 255, .24), rgba(255, 255, 255, 0) 24%),
+        linear-gradient(135deg, rgba(109, 86, 154, .94), rgba(137, 102, 172, .94)),
         #7d5c8d;
-      color: #f7f1fb;
+      color: #fbf8ff;
       padding: 16px;
-      box-shadow: 0 18px 44px rgba(52, 42, 69, .24);
+      box-shadow: 0 16px 36px rgba(52, 42, 69, .18);
       position: relative;
       overflow: hidden;
     }
@@ -1371,12 +1589,12 @@
       place-items: center;
       border-radius: var(--radius);
       background:
-        radial-gradient(circle at 50% 12%, rgba(243, 171, 215, .36), transparent 16rem),
-        radial-gradient(circle at 14% 82%, rgba(97, 197, 231, .2), transparent 14rem),
-        radial-gradient(circle at 88% 84%, rgba(255, 190, 114, .16), transparent 14rem),
-        linear-gradient(180deg, rgba(94, 66, 129, .98), rgba(55, 39, 77, .99));
-      border: 1px solid rgba(160, 109, 198, .42);
-      box-shadow: 0 26px 56px rgba(52, 42, 69, .28);
+        radial-gradient(circle at 50% 8%, rgba(255, 255, 255, .32), transparent 18rem),
+        radial-gradient(circle at 14% 82%, rgba(97, 197, 231, .14), transparent 14rem),
+        radial-gradient(circle at 88% 84%, rgba(255, 190, 114, .12), transparent 14rem),
+        linear-gradient(180deg, rgba(106, 79, 145, .98), rgba(66, 49, 92, .99));
+      border: 1px solid rgba(160, 109, 198, .26);
+      box-shadow: 0 22px 44px rgba(52, 42, 69, .22);
       position: relative;
       overflow: hidden;
       isolation: isolate;
@@ -1433,9 +1651,11 @@
     .beast-pop {
       width: min(94vw, 520px);
       border-radius: var(--radius);
-      background: rgba(255, 255, 255, .98);
-      border: 2px solid rgba(132, 92, 163, .3);
-      box-shadow: 0 22px 50px rgba(25, 17, 35, .28);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, .48), rgba(255, 255, 255, 0) 24%),
+        rgba(255, 255, 255, .98);
+      border: 1px solid rgba(132, 92, 163, .18);
+      box-shadow: 0 18px 38px rgba(25, 17, 35, .22);
       padding: 18px 18px 20px;
       text-align: center;
       position: relative;
@@ -1960,6 +2180,89 @@
       upDownDuel: {
         solve: 800,
         firstSolve: 400
+      }
+    };
+
+    const gameThemes = {
+      raja: 'royal',
+      imposter: 'mystery',
+      bomb: 'chaos',
+      chameleon: 'jungle',
+      truths: 'confession',
+      'secret-number': 'vault',
+      'never-ever': 'confession',
+      'letter-link': 'letters',
+      'up-down-duel': 'duel'
+    };
+
+    const partyBombCategories = [
+      'Red flags people ignore',
+      'Reasons a date went wrong',
+      'Excuses people use after ghosting',
+      'Things friends say before a terrible plan',
+      'Petty reasons to block someone',
+      'Ways people act suspiciously',
+      'Things that start drama in a group chat',
+      'Weird flexes people still use'
+    ];
+
+    const imposterPartyLocations = [
+      { place: 'After Party', hint: 'Music is louder than manners' },
+      { place: 'Boys Trip Villa', hint: 'Plans become lies quickly' },
+      { place: 'Girls Night Out', hint: 'Judgment arrives beautifully dressed' },
+      { place: 'Messy Group Chat', hint: 'Receipts ruin confidence' },
+      { place: 'Late Night Drive', hint: 'Confessions happen after snacks' },
+      { place: 'House Party Kitchen', hint: 'Everyone gathers without invitation' }
+    ];
+
+    const chameleonPartyBank = {
+      RedFlags: ['Ghosting', 'Breadcrumbing', 'Seen Zone', 'Dry Texting', 'Love Bombing', 'Mixed Signals', 'Late Replies', 'Fake Promises'],
+      GroupChatChaos: ['Screenshot', 'Roast', 'Mute', 'Delete', 'Admin', 'Poll', 'Sticker', 'Voice Note'],
+      NightOut: ['Bouncer', 'Dance Floor', 'Mocktail', 'DJ Booth', 'Cab Ride', 'Afterparty', 'Heels', 'Neon'],
+      Drama: ['Rumor', 'Receipt', 'Exposed', 'Cringe', 'Flirt', 'Jealousy', 'Apology', 'Shade']
+    };
+
+    const letterLinkTwists = {
+      veg: ['Any real word counts', 'Bonus style if the word is an object', 'Keep it family-friendly', 'Fast answers get the hype'],
+      party: ['No boring repeat words', 'Make it funny if you can', 'Group can reject weak words', 'Winner gets to roast one bad answer']
+    };
+
+    const gamePunishments = {
+      raja: {
+        veg: ['Do a royal bow to the room.', 'Speak like a palace guard for one turn.', 'Give the winner a dramatic salute.'],
+        party: ['Confess your worst detective skill.', 'Do one overconfident villain laugh.', 'Call yourself "royal clown" with confidence.']
+      },
+      imposter: {
+        veg: ['Do 3 suspicious side-eyes.', 'Act confused for 5 seconds.', 'Say "I totally belonged there" dramatically.'],
+        party: ['Defend yourself like a terrible lawyer.', 'Do one fake press conference apology.', 'Give the room your best shameless innocent face.']
+      },
+      bomb: {
+        veg: ['Do 5 quick claps before the next round.', 'Pass water to the player on your right.', 'Say one safe word in the category immediately.'],
+        party: ['Announce "I folded under pressure" like a commentator.', 'Do 3 panic steps in place.', 'Let the room give you one dramatic title.']
+      },
+      chameleon: {
+        veg: ['Blend into your chair for 3 seconds.', 'Say "I was never here" in a tiny voice.', 'Do one stealthy lizard pose.'],
+        party: ['Give the room your best fake clue right now.', 'Do one suspicious slow clap.', 'Explain your innocence with zero evidence.']
+      },
+      truths: {
+        veg: ['Read one statement in a movie-trailer voice.', 'Do one dramatic gasp.', 'Say "that was my honest face" and keep going.'],
+        party: ['Pitch your lie like it deserved an award.', 'Do one fake TED talk intro.', 'Tell the room they fumbled the vibes.']
+      },
+      'secret-number': {
+        veg: ['Do 4 tiny victory drums on the table.', 'Say "maths is a journey" and move on.', 'Give the vault a polite apology.'],
+        party: ['Admit the vault humbled you.', 'Do one fake mastermind pose.', 'Blame your guess on chaos, not skill.']
+      },
+      'never-ever': {
+        veg: ['Drink 2 sips of water and reset your halo.', 'Do one innocent face for the jury.', 'Clap once for the chaos and continue.'],
+        party: ['Give the room one shameless shrug.', 'Say "no comment" like a guilty celebrity.', 'Take 3 tiny walks of shame.']
+      },
+      'letter-link': {
+        veg: ['Say your rejected word proudly anyway.', 'Give the winner a polite clap.', 'Make up one bonus word for fun.'],
+        party: ['Explain your bad word choice like it was genius.', 'Take one dramatic loss pose.', 'Let the winner roast your answer in one line.']
+      },
+      'up-down-duel': {
+        veg: ['Say "up and down, but never prepared" once.', 'Do one tiny boxing stance.', 'Give your rival a respectful nod.'],
+        party: ['Announce your defeat like a sports anchor.', 'Do one smug loser grin.', 'Say "my number game was fraudulent" out loud.']
       }
     };
 
@@ -3071,6 +3374,86 @@
       savePlayers();
     }
 
+    function isPartyMode() {
+      return gameState.partyMode === true;
+    }
+
+    function setGameTheme(gameId) {
+      $('#gameView').dataset.theme = gameThemes[gameId] || '';
+    }
+
+    function modeToggleMarkup(vegCopy = 'Family-safe prompts and punishments.', partyCopy = 'Friends-mode chaos with sharper banter.') {
+      return `
+        <div class="toggle-row">
+          <div class="toggle-copy">
+            <strong>${isPartyMode() ? 'Non-Veg Mode' : 'Veg Mode'}</strong>
+            <span>${isPartyMode() ? partyCopy : vegCopy}</span>
+          </div>
+          <label class="mode-switch" aria-label="Toggle party mode">
+            <input id="gameModeToggle" type="checkbox" ${isPartyMode() ? 'checked' : ''}>
+            <span></span>
+          </label>
+        </div>
+      `;
+    }
+
+    function bindModeToggle(rerender) {
+      const toggle = $('#gameModeToggle');
+      if (!toggle) return;
+      toggle.addEventListener('change', (event) => {
+        gameState.partyMode = event.target.checked;
+        if (typeof rerender === 'function') rerender();
+      });
+    }
+
+    function getPunishmentDeckKey(gameId) {
+      return `${gameId}:${isPartyMode() ? 'party' : 'veg'}`;
+    }
+
+    function drawGamePunishment(gameId) {
+      const bank = gamePunishments[gameId];
+      if (!bank) return 'Do one dramatic clap and move on.';
+      gameState.punishmentDecks = gameState.punishmentDecks || {};
+      const key = getPunishmentDeckKey(gameId);
+      if (!Array.isArray(gameState.punishmentDecks[key]) || !gameState.punishmentDecks[key].length) {
+        gameState.punishmentDecks[key] = shuffle(isPartyMode() ? bank.party : bank.veg);
+      }
+      return gameState.punishmentDecks[key].pop();
+    }
+
+    function punishmentLine(gameId, playerName) {
+      return `<strong>Punishment:</strong> ${escapeHtml(playerName)} - ${escapeHtml(drawGamePunishment(gameId))}`;
+    }
+
+    function renderGameIntro(config) {
+      setGameTheme(config.gameId);
+      updateGameStatus(config.title);
+      $('#gameWorkspace').className = 'workspace';
+      $('#gameActions').className = 'actions';
+      $('#gameWorkspace').innerHTML = `
+        <div class="screen-panel">
+          <div class="label">${escapeHtml(config.kicker || 'Round setup')}</div>
+          <h2>${escapeHtml(config.title)}</h2>
+          <p class="hint">${escapeHtml(config.hint)}</p>
+        </div>
+        <div class="game-art-card">
+          <div>
+            <div class="game-art-emoji">${config.emoji.map((item) => `<span>${item}</span>`).join('')}</div>
+            <strong>${escapeHtml(config.tagline)}</strong>
+            <p class="hint">${escapeHtml(config.detail)}</p>
+          </div>
+        </div>
+        ${modeToggleMarkup(config.vegCopy, config.partyCopy)}
+      `;
+      $('#gameActions').innerHTML = `
+        <button class="primary" id="startRoundBtn" type="button">${escapeHtml(config.startLabel || 'Start round')}</button>
+        <button class="ghost" id="backToGamesBtn" type="button">Back to games</button>
+      `;
+      bindModeToggle(() => renderGameIntro(config));
+      $('#startRoundBtn').addEventListener('click', config.onStart);
+      $('#backToGamesBtn').addEventListener('click', goHome);
+    }
+
     function clearSecretAutoAdvance() {
       if (secretAutoAdvanceId) clearTimeout(secretAutoAdvanceId);
       secretAutoAdvanceId = null;
@@ -3137,7 +3520,8 @@
 
     function getSecretPunishment() {
       if (!Array.isArray(gameState.secretPunishmentDeck) || !gameState.secretPunishmentDeck.length) {
-        gameState.secretPunishmentDeck = shuffle(secretPunishments);
+        const bank = isPartyMode() ? gamePunishments['secret-number'].party : gamePunishments['secret-number'].veg;
+        gameState.secretPunishmentDeck = shuffle(bank);
       }
       return gameState.secretPunishmentDeck.pop();
     }
@@ -3309,11 +3693,16 @@
       });
     }
 
-    function setGameShell(title, hint, actions = []) {
+    function updateGameStatus(title) {
       $('#gameStatus').innerHTML = [
         `<span class="chip strong">${escapeHtml(title)}</span>`,
-        `<span class="chip">${escapeHtml(players.map((player) => player.name).join(' / '))}</span>`
+        `<span class="chip">${escapeHtml(players.map((player) => player.name).join(' / '))}</span>`,
+        `<span class="chip">${isPartyMode() ? 'Non-Veg Mode' : 'Veg Mode'}</span>`
       ].join('');
+    }
+
+    function setGameShell(title, hint, actions = []) {
+      updateGameStatus(title);
       $('#gameWorkspace').innerHTML = `
         <div class="screen-panel">
           <h2>${escapeHtml(title)}</h2>
@@ -3334,8 +3723,10 @@
       clearSecretAutoAdvance();
       activeGame = gameId;
       gameState = {};
+      gameState.partyMode = false;
       switchView('game');
       $('#gameActions').className = 'actions';
+      setGameTheme(gameId);
 
       if (gameId === 'raja') startRaja();
       if (gameId === 'imposter') startImposter();
@@ -3520,6 +3911,7 @@
 
     function renderResults(title, lines, primaryLabel = 'Play again', playAgain = () => startGame(activeGame), themeClass = '') {
       const rankedPlayers = [...players].sort((a, b) => b.score - a.score);
+      updateGameStatus(title);
       $('#gameWorkspace').className = `workspace ${themeClass}`.trim();
       $('#gameActions').className = themeClass === 'never-results' ? 'actions never-actions' : 'actions';
       $('#gameWorkspace').innerHTML = `
@@ -3549,6 +3941,22 @@
     }
 
     function startRaja() {
+      if (!gameState.rajaReady) {
+        renderGameIntro({
+          gameId: 'raja',
+          kicker: 'Royal bluff',
+          title: 'Raja Mantri Chor Sipahi',
+          hint: 'A fast hidden-role round with one guess, one thief, and a lot of fake confidence.',
+          emoji: ['👑', '🕵️', '💰', '⚔️'],
+          tagline: 'Short, tense, and perfect for calling out bad poker faces.',
+          detail: 'Veg mode keeps it playful. Non-veg mode sharpens the punishment banter at the reveal.',
+          onStart() {
+            gameState.rajaReady = true;
+            startRaja();
+          }
+        });
+        return;
+      }
       const roles = shuffle(['Raja', 'Mantri', 'Chor', 'Sipahi']);
       gameState.assignments = players.map((player, index) => ({ playerId: player.id, role: roles[index] }));
       gameState.mantri = gameState.assignments.find((item) => item.role === 'Mantri');
@@ -3598,18 +4006,36 @@
       const correct = guessId === chor.id;
       const rolePoints = gamePoints.raja;
       gameState.assignments.forEach((assignment) => addScore(assignment.playerId, rolePoints[assignment.role]));
-      renderResults(correct ? 'Mantri found Chor' : 'Chor escaped', [
+      const lines = [
         `<strong>Chor:</strong> ${escapeHtml(chor.name)}`,
         `<strong>Mantri:</strong> ${escapeHtml(mantri.name)}`,
         ...gameState.assignments.map((assignment) => {
           const player = players.find((item) => item.id === assignment.playerId);
           return `${escapeHtml(player.name)} was <strong>${escapeHtml(assignment.role)}</strong> +${rolePoints[assignment.role].toLocaleString()}`;
         })
-      ]);
+      ];
+      lines.push(punishmentLine('raja', correct ? chor.name : mantri.name));
+      renderResults(correct ? 'Mantri found Chor' : 'Chor escaped', lines);
     }
 
     function startImposter() {
-      const location = pick(imposterLocations);
+      if (!gameState.imposterReady) {
+        renderGameIntro({
+          gameId: 'imposter',
+          kicker: 'Sneaky talk',
+          title: 'Imposter',
+          hint: 'One player is bluffing. Everyone else knows the place and has to talk without saying too much.',
+          emoji: ['🕶️', '🧩', '📍', '🗣️'],
+          tagline: 'The clues are short. The suspicion is loud.',
+          detail: 'Non-veg mode adds sharper locations and harsher punishments for the losing side.',
+          onStart() {
+            gameState.imposterReady = true;
+            startImposter();
+          }
+        });
+        return;
+      }
+      const location = pick(isPartyMode() ? imposterLocations.concat(imposterPartyLocations) : imposterLocations);
       const imposter = pick(players);
       gameState.location = location;
       gameState.imposterId = imposter.id;
@@ -3650,16 +4076,35 @@
       } else {
         addScore(imposter.id, gamePoints.imposter.imposterWin);
       }
-      renderResults(found ? 'Imposter caught' : 'Imposter survived', [
+      const lines = [
         `<strong>Location:</strong> ${escapeHtml(gameState.location.place)}`,
         `<strong>Imposter:</strong> ${escapeHtml(imposter.name)}`,
         `<strong>Most votes:</strong> ${escapeHtml(accused.name)} with ${totals[accusedId]} vote${totals[accusedId] === 1 ? '' : 's'}`,
         ...players.map((player) => `${escapeHtml(player.name)} received ${totals[player.id] || 0} vote${(totals[player.id] || 0) === 1 ? '' : 's'}`)
-      ]);
+      ];
+      lines.push(punishmentLine('imposter', found ? imposter.name : accused.name));
+      renderResults(found ? 'Imposter caught' : 'Imposter survived', lines);
     }
 
     function startChameleon() {
-      const word = pick(chameleonWords);
+      if (!gameState.chameleonReady) {
+        renderGameIntro({
+          gameId: 'chameleon',
+          kicker: 'Blend or burn',
+          title: 'Chameleon',
+          hint: 'Everybody knows the word except one player, so every clue becomes a tiny trap.',
+          emoji: ['🦎', '🎨', '🫥', '💬'],
+          tagline: 'Soft clues. Sharp suspicion.',
+          detail: 'Party mode unlocks extra social categories and spicier punishments.',
+          onStart() {
+            gameState.chameleonReady = true;
+            startChameleon();
+          }
+        });
+        return;
+      }
+      const partyWords = Object.entries(chameleonPartyBank).flatMap(([category, words]) => words.map((word) => ({ category, word })));
+      const word = pick(isPartyMode() ? chameleonWords.concat(partyWords) : chameleonWords);
       const chameleon = pick(players);
       gameState.word = word;
       gameState.chameleonId = chameleon.id;
@@ -3700,15 +4145,33 @@
       } else {
         addScore(chameleon.id, gamePoints.chameleon.chameleonWin);
       }
-      renderResults(found ? 'Chameleon caught' : 'Chameleon blended in', [
+      const lines = [
         `<strong>Word:</strong> ${escapeHtml(gameState.word.word)}`,
         `<strong>Chameleon:</strong> ${escapeHtml(chameleon.name)}`,
         `<strong>Most votes:</strong> ${escapeHtml(accused.name)} with ${totals[accusedId]} vote${totals[accusedId] === 1 ? '' : 's'}`,
         ...players.map((player) => `${escapeHtml(player.name)} received ${totals[player.id] || 0} vote${(totals[player.id] || 0) === 1 ? '' : 's'}`)
-      ]);
+      ];
+      lines.push(punishmentLine('chameleon', found ? chameleon.name : accused.name));
+      renderResults(found ? 'Chameleon caught' : 'Chameleon blended in', lines);
     }
 
     function startTruths() {
+      if (!gameState.truthsReady) {
+        renderGameIntro({
+          gameId: 'truths',
+          kicker: 'Story trap',
+          title: 'Two Truths & A Lie',
+          hint: 'One player writes the set. Everyone else privately hunts the fake story.',
+          emoji: ['📝', '🎭', '🤨', '✨'],
+          tagline: 'The better the acting, the louder the reveal.',
+          detail: 'Party mode keeps the same structure but gives loser punishments a little extra sting.',
+          onStart() {
+            gameState.truthsReady = true;
+            startTruths();
+          }
+        });
+        return;
+      }
       gameState.writerIndex = gameState.writerIndex || 0;
       renderTruthWriter();
     }
@@ -3799,11 +4262,13 @@
       if (correctVotes.length < gameState.truthVoters.length) {
         addScore(writer.id, gamePoints.truths.writerFools);
       }
-      renderResults('The lie is out', [
+      const lines = [
         `<strong>Writer:</strong> ${escapeHtml(writer.name)}`,
         `<strong>Lie:</strong> #${gameState.lieIndex + 1} - ${escapeHtml(gameState.statements[gameState.lieIndex])}`,
         ...gameState.statements.map((statement, index) => `#${index + 1}: ${escapeHtml(statement)} received ${totals[index] || 0} vote${(totals[index] || 0) === 1 ? '' : 's'}`)
-      ], 'Next writer', () => {
+      ];
+      lines.push(punishmentLine('truths', correctVotes.length < gameState.truthVoters.length ? players.find((p) => p.id !== writer.id && !correctVotes.some((vote) => vote.voterId === p.id))?.name || writer.name : writer.name));
+      renderResults('The lie is out', lines, 'Next writer', () => {
         gameState.writerIndex = (gameState.writerIndex + 1) % players.length;
         startTruths();
       });
@@ -3811,17 +4276,27 @@
 
     function startSecretNumber() {
       clearSecretAutoAdvance();
+      setGameTheme('secret-number');
       gameState.setterId = getNextSecretSetterId();
       renderSecretNumberSetup();
     }
 
     function renderSecretNumberSetup() {
       const setter = players.find((player) => player.id === gameState.setterId) || players[0];
+      updateGameStatus('Secret Number');
       $('#gameWorkspace').className = 'workspace secret-lair';
       $('#gameWorkspace').innerHTML = `
         <div class="secret-banner">
           <h2>${escapeHtml(setter.name)} sets the number</h2>
-          <p>Pick the vault code and the range. Then sit back and judge everyone like a dramatic gargoyle.</p>
+          <p>Pick the vault code and the range. Then watch the guesses collapse in style.</p>
+        </div>
+        ${modeToggleMarkup('Cleaner punishments and family-safe vault banter.', 'Roast-heavy punishments and sharper vault banter.')}
+        <div class="game-art-card">
+          <div>
+            <div class="game-art-emoji"><span>🔐</span><span>🎯</span><span>🧠</span><span>✨</span></div>
+            <strong>Cleaner vault, same chaos.</strong>
+            <p class="hint">The reveal still hits, but the setup is calmer and easier to read.</p>
+          </div>
         </div>
         <div class="secret-range-board">
           <div class="range-box">
@@ -3852,6 +4327,7 @@
         <button class="primary" id="lockSecretBtn" type="button">Lock number</button>
         <button class="ghost" id="nextSetterBtn" type="button">Change setter</button>
       `;
+      bindModeToggle(renderSecretNumberSetup);
 
       const maxInput = $('#secretMaxInput');
       const numberInput = $('#secretNumberInput');
@@ -4024,7 +4500,9 @@
     }
 
     function startNeverEver() {
+      setGameTheme('never-ever');
       if (typeof gameState.neverVegMode !== 'boolean') gameState.neverVegMode = true;
+      gameState.partyMode = gameState.neverVegMode === false;
       gameState.neverPrompt = drawNeverHaveIEverPrompt();
       gameState.neverPhrase = drawNeverPhrase();
       gameState.neverHotSeatId = getNextNeverSeatId();
@@ -4035,7 +4513,9 @@
 
     function renderNeverHotSeatIntro() {
       const sinner = players.find((player) => player.id === gameState.neverHotSeatId);
+      updateGameStatus('Never Have I Ever');
       $('#gameWorkspace').className = 'workspace never-lair';
+      $('#gameView').dataset.theme = 'confession';
       $('#gameActions').className = 'actions never-actions';
       $('#gameWorkspace').innerHTML = `
         <div class="never-stage">
@@ -4068,6 +4548,7 @@
       `;
       $('#neverVegToggle').addEventListener('change', (event) => {
         gameState.neverVegMode = event.target.checked;
+        gameState.partyMode = event.target.checked === false;
         gameState.neverPrompt = drawNeverHaveIEverPrompt();
         renderNeverHotSeatIntro();
       });
@@ -4229,7 +4710,7 @@
         jury.forEach((player) => addScore(player.id, 100));
         lines.push(`<strong>Verdict:</strong> BUSTED. ${escapeHtml(sinner.name)} was actually guilty.`);
         lines.push(`<strong>Reward:</strong> Every jury member gets +100.`);
-        lines.push(`<strong>Punishment:</strong> ${escapeHtml(sinner.name)} gets a mini punishment. The room decides which one.`);
+        lines.push(punishmentLine('never-ever', sinner.name));
         renderResults('Busted. Completely exposed.', lines, 'Next sinner', startNeverEver, 'never-results');
         return;
       }
@@ -4239,7 +4720,7 @@
           jury.forEach((player) => addScore(player.id, 200));
           lines.push(`<strong>Verdict:</strong> The LIAR button was pressed, and the room ruled against ${escapeHtml(sinner.name)}.`);
           lines.push(`<strong>Reward:</strong> Every jury member gets +200.`);
-          lines.push(`<strong>Punishment:</strong> Double insult. Double punishment. No appeal.`);
+          lines.push(punishmentLine('never-ever', sinner.name));
           renderResults('Liar backfire. The room buried him.', lines, 'Next sinner', startNeverEver, 'never-results');
           return;
         }
@@ -4265,9 +4746,26 @@
     }
 
     function startLetterLink() {
+      if (!gameState.letterReady) {
+        renderGameIntro({
+          gameId: 'letter-link',
+          kicker: 'Word sprint',
+          title: 'Letter Link',
+          hint: 'A quick thinking round where the room judges both speed and creativity.',
+          emoji: ['🔤', '⚡', '🧠', '🏁'],
+          tagline: 'Simple letters, surprisingly loud arguments.',
+          detail: 'Party mode adds cheekier winner energy and sharper punishment copy.',
+          onStart() {
+            gameState.letterReady = true;
+            startLetterLink();
+          }
+        });
+        return;
+      }
       const [start, end] = pick(letterLinkPairs);
       gameState.letterStart = start;
       gameState.letterEnd = end;
+      gameState.letterTwist = pick(isPartyMode() ? letterLinkTwists.party : letterLinkTwists.veg);
       renderLetterLinkRound();
     }
 
@@ -4282,7 +4780,7 @@
           <div>
             <div class="label">Letters</div>
             <div class="discussion-count">${gameState.letterStart} ... ${gameState.letterEnd}</div>
-            <p class="hint">Example pattern only. The word can be any length.</p>
+            <p class="hint">${escapeHtml(gameState.letterTwist)}</p>
           </div>
         </div>
         <div class="vote-list">
@@ -4305,7 +4803,8 @@
       $('#noWinnerBtn').addEventListener('click', () => {
         renderResults('No winner this round', [
           `<strong>Letters:</strong> ${gameState.letterStart} ... ${gameState.letterEnd}`,
-          'No points were awarded.'
+          'No points were awarded.',
+          punishmentLine('letter-link', 'Everyone')
         ], 'Try again', startLetterLink);
       });
     }
@@ -4315,11 +4814,28 @@
       addScore(winner.id, gamePoints.letterLink.winner);
       renderResults('Letter Link winner', [
         `<strong>Letters:</strong> ${gameState.letterStart} ... ${gameState.letterEnd}`,
-        `<strong>Winner:</strong> ${escapeHtml(winner.name)} +${gamePoints.letterLink.winner}`
+        `<strong>Winner:</strong> ${escapeHtml(winner.name)} +${gamePoints.letterLink.winner}`,
+        punishmentLine('letter-link', 'Everyone else')
       ], 'Next letters', startLetterLink);
     }
 
     function startUpDownDuel() {
+      if (!gameState.duelReady) {
+        renderGameIntro({
+          gameId: 'up-down-duel',
+          kicker: 'Mind duel',
+          title: 'Up Down Duel',
+          hint: 'Two players hide numbers, then race to decode each other with only up and down clues.',
+          emoji: ['🔺', '🔻', '🥊', '🎯'],
+          tagline: 'Cleaner turns, tighter tension.',
+          detail: 'Party mode keeps the duel structure but makes the loser punishments funnier.',
+          onStart() {
+            gameState.duelReady = true;
+            startUpDownDuel();
+          }
+        });
+        return;
+      }
       gameState.duelPicked = new Set();
       renderDuelPlayerPicker();
     }
@@ -4513,11 +5029,29 @@
       }
 
       lines.push(`Both players get <strong>${gamePoints.upDownDuel.solve}</strong> for cracking the other number.`);
+      lines.push(punishmentLine('up-down-duel', aGuesses === bGuesses ? 'Both players' : (aGuesses > bGuesses ? playerA.name : playerB.name)));
       renderResults('Up Down Duel complete', lines, 'Play duel again', startUpDownDuel);
     }
 
     function startBomb() {
-      gameState.category = pick(bombCategories);
+      if (!gameState.bombReady) {
+        renderGameIntro({
+          gameId: 'bomb',
+          kicker: 'Hot potato',
+          title: 'Pass The Bomb',
+          hint: 'Say a word, keep the pace up, and pray the hidden timer hates someone else.',
+          emoji: ['💣', '⏱️', '🔥', '😵'],
+          tagline: 'Faster, meaner, and much easier to read.',
+          detail: 'Party mode unlocks messy social categories and louder punishments.',
+          onStart() {
+            gameState.bombReady = true;
+            startBomb();
+          }
+        });
+        return;
+      }
+      gameState.category = pick(isPartyMode() ? bombCategories.concat(partyBombCategories) : bombCategories);
+      gameState.bombTwist = isPartyMode() ? 'Bonus chaos: weak answers can be booed.' : 'Bonus calm: keep the words family-safe.';
       gameState.holderIndex = Math.floor(Math.random() * players.length);
       gameState.exploded = false;
       renderBombReady();
@@ -4531,7 +5065,7 @@
           <div class="bomb-topic">
             <div class="label">Category</div>
             <div class="timer-count">${escapeHtml(gameState.category)}</div>
-            <p class="hint">Say a valid word, tap pass, hand it over.</p>
+            <p class="hint">${escapeHtml(gameState.bombTwist)}</p>
           </div>
         </div>
         <div class="screen-panel">
@@ -4545,7 +5079,7 @@
       `;
       $('#armBombBtn').addEventListener('click', armBomb);
       $('#changeCategoryBtn').addEventListener('click', () => {
-        gameState.category = pick(bombCategories);
+        gameState.category = pick(isPartyMode() ? bombCategories.concat(partyBombCategories) : bombCategories);
         renderBombReady();
       });
     }
@@ -4588,7 +5122,8 @@
       renderResults('Boom', [
         `<strong>${escapeHtml(loser.name)}</strong> had the phone when the bomb exploded.`,
         `<strong>Category:</strong> ${escapeHtml(gameState.category)}`,
-        `Everyone else gets ${gamePoints.bomb.survive} points.`
+        `Everyone else gets ${gamePoints.bomb.survive} points.`,
+        punishmentLine('bomb', loser.name)
       ]);
     }
 
